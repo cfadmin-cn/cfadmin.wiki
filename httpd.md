@@ -116,6 +116,16 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 
   此方法返回值为nil;
 
+#### httpd:ws(route, handle)
+
+  ws方法为使用者注入http -> websocket类型的路由升级.
+
+  注册此方法后, httpd在检测到当前路由类型为ws类型后将会为检查请求头部(header), 错误的头部将会被判断并返回错误码.
+
+  首先被回调的是注册ws路由的class ctor方法; 这个方法将会有一个opt参数(table类型). ws对象将会被注入其中.
+
+  具体使用示例, 请参考```script/ws.lua```.
+
 #### httpd:use(route, handle)
 #### httpd:api(route, handle)
 

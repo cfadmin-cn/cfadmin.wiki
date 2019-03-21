@@ -1,8 +1,10 @@
 ## 介绍
 
-* [CF是什么？](https://github.com/CandyMi/core_framework/wiki/home)
+* [CF是什么?](https://github.com/CandyMi/core_framework/wiki/home)
 
-* [CF技术图](https://github.com/CandyMi/core_framework/wiki/MAP)
+* [CF使用到的技术栈?](https://github.com/CandyMi/core_framework/wiki/MAP)
+
+* [CF如何安装?](https://github.com/CandyMi/core_framework/wiki/install)
 
 ## 使用手册
 
@@ -36,6 +38,9 @@
 
 	* [MQ API](https://github.com/CandyMi/core_framework/wiki/MQ)
 
+## 快速入门
+
+* [待补充]
 
 ## 其他
 
