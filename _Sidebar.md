@@ -6,6 +6,8 @@
 
 * [CF如何安装?](https://github.com/CandyMi/core_framework/wiki/install)
 
+* [CF如何运行?](https://github.com/CandyMi/core_framework/wiki/RUN)
+
 ## 使用手册
 
 * HTTP API Reference
