@@ -36,4 +36,4 @@
 
 ### 四. 遇到的问题
 
-	如果您在安装或使用时遇到一些问题无法解决, 请参考[Q&A](https://github.com/CandyMi/core_framework/wiki/QA)获得帮助.
+>	如果您在安装或使用时遇到一些问题无法解决, 请参考[Q&A](https://github.com/CandyMi/core_framework/wiki/QA)获得帮助.
