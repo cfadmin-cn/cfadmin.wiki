@@ -5,9 +5,17 @@
 
 ## 使用手册
 
-* [HTTP API](https://github.com/CandyMi/core_framework/wiki/http)
+* [httpd API](https://github.com/CandyMi/core_framework/wiki/http)
+
+* [httpc API](https://github.com/CandyMi/core_framework/wiki/httpc)
+
+* [xml API](https://github.com/CandyMi/core_framework/wiki/xml)
+
+* [cjson API](https://github.com/CandyMi/core_framework/wiki/cjson)
 
 * [DB API](https://github.com/CandyMi/core_framework/wiki/DB)
+
+* [MQ API](https://github.com/CandyMi/core_framework/wiki/MQ)
 
 * [Cache API](https://github.com/CandyMi/core_framework/wiki/Cache)
 
