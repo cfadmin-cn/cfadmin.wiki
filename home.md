@@ -61,7 +61,7 @@
 
 ## 建议
 
-  在您[安装](https://github.com/CandyMi/core_framework/wiki/install)且能正常[运行](https://github.com/CandyMi/core_framework/wiki/RUN)cf后, 可以根据一下建议进一步学习. 当然您也可先参考Wiki的API Reference.
+  在您正确[安装](https://github.com/CandyMi/core_framework/wiki/install)完成且能正常[运行](https://github.com/CandyMi/core_framework/wiki/RUN)cf后, 可以根据一下建议进一步学习. 当然您也可先参考Wiki的API Reference.
 
   如果您还不了解cf是如何工作的！可以参考一下```script/main.lua```与其内部的一些使用示例代码文件```test_*.lua```;
 
