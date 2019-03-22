@@ -2,13 +2,11 @@
 
   Coreframework 是一个高性能的轻量级网络开发框架! (以下简称cf)
 
-  lua是一门优秀的轻量级脚本语言. 由于其简单的语法与高效的运行效率, 目前各大行业都有内部使用者.
+  cf使用lua脚本语言进行服务端业务逻辑开发, lua是一门优秀的轻量级脚本语言. 由于其简单的语法与高效的运行效率, 目前各大行业都有内部使用者.
 
-  cf使用lua脚本语言进行服务端业务逻辑开发, 减少使用者编程语言学习成本
+  cf在底层网络、定时器封装自C语言编写的Libev网络库, 极大程度减少C语言使用者的重复学习成本.
 
-  cf的底层网络、定时器等使用C语言编写的Libev网络库, 极大程度减少C语言爱好者重复学习的成本.
-
-  cf的框架内部实现源码仅几千行，同时在源码包含了一系列中文注释方便大家阅读与review.
+  cf的C代码与lua封装的框架内部实现源码仅几千行，同时在源码包含了一系列中文注释方便大家阅读与review.
 
 
 ## 优点:
@@ -23,19 +21,19 @@
 
   5. 基于目前业界最快的picohttp解析器, 手动开启-msse4后速度更快;
 
-  6. http body自动判断, 支持多file上传, multi-part/fomr-data多参数上传;
+  6. http body自动判断, 支持多file上传, multi-part/form-data多参数上传;
 
-  7. 实现了Websocket 协议支持(RFC6455), 内置在httpd库内部;
+  7. 实现了Websocket 协议支持([RFC6455](https://tools.ietf.org/html/rfc6455)), 内置在[httpd](https://github.com/CandyMi/core_framework/wiki/httpd)库内部;
 
-  8. 超简单的httpc库, 非常方便请求第三方接口进行数据交互(支持自定义header);
+  8. 超简单的[http](https://github.com/CandyMi/core_framework/wiki/httpc)库, 非常方便请求第三方接口进行数据交互(支持自定义header);
 
   9. 基于redis与mqtt 相关订阅发布API实现的mq, 长连接推送更加简单;
 
-  10. 包含了一些常见的第三方格式解析库(json/xml)等;
+  10. 包含了第三方数据交换格式解析库([json](https://github.com/CandyMi/core_framework/wiki/json)/[xml](https://github.com/CandyMi/core_framework/wiki/xml))等;
 
-  11. template.lua的无修改移植, 不用修改就可以使用;
+  11. 包含了第三方html [template](https://github.com/CandyMi/core_framework/wiki/template)库, 不用修改就可以使用;
 
-  12. Cache与DB的封装, 保证持久层与缓存层的使用简洁;
+  12. [Cache](https://github.com/CandyMi/core_framework/wiki/Cache)与[DB](https://github.com/CandyMi/core_framework/wiki/DB)库库的封装, 保证持久层与缓存层的使用简洁;
 
   13. 其它....	
 
