@@ -23,11 +23,11 @@
 
   6. http body自动判断, 支持多file上传, multi-part/form-data多参数上传;
 
-  7. 实现了Websocket 协议支持([RFC6455](https://tools.ietf.org/html/rfc6455)), 内置在[httpd](https://github.com/CandyMi/core_framework/wiki/httpd)库内部;
+  7. 实现了Websocket协议支持([RFC6455](https://tools.ietf.org/html/rfc6455)), 内置在[httpd](https://github.com/CandyMi/core_framework/wiki/httpd)库内部;
 
-  8. 超简单的[http](https://github.com/CandyMi/core_framework/wiki/httpc)库, 非常方便请求第三方接口进行数据交互(支持自定义header);
+  8. 超简单的[httpc](https://github.com/CandyMi/core_framework/wiki/httpc)库, 非常方便请求第三方接口进行数据交互(支持自定义header);
 
-  9. 基于redis与mqtt 相关订阅发布API实现的mq, 长连接推送更加简单;
+  9. 基于redis与mqtt 相关订阅发布API实现的[MQ](https://github.com/CandyMi/core_framework/wiki/MQ), 长连接推送更加简单;
 
   10. 包含了第三方数据交换格式解析库([json](https://github.com/CandyMi/core_framework/wiki/cjson)/[xml](https://github.com/CandyMi/core_framework/wiki/xml))等;
 
