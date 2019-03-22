@@ -19,7 +19,7 @@
 
   4. 实现了lua版的非阻塞DNS解析与缓存, 解决了libev没有内置dns库的诟病;
 
-  5. 基于目前业界最快的picohttp解析器, 手动开启-msse4后速度更快;
+  5. 基于目前业界最快的[picohttp](https://github.com/h2o/picohttpparser)解析器, 手动开启-msse4后速度更快;
 
   6. http body自动判断, 支持多file上传, multi-part/form-data多参数上传;
 
@@ -29,11 +29,11 @@
 
   9. 基于redis与mqtt 相关订阅发布API实现的mq, 长连接推送更加简单;
 
-  10. 包含了第三方数据交换格式解析库([json](https://github.com/CandyMi/core_framework/wiki/json)/[xml](https://github.com/CandyMi/core_framework/wiki/xml))等;
+  10. 包含了第三方数据交换格式解析库([json](https://github.com/CandyMi/core_framework/wiki/cjson)/[xml](https://github.com/CandyMi/core_framework/wiki/xml))等;
 
   11. 包含了第三方html [template](https://github.com/CandyMi/core_framework/wiki/template)库, 不用修改就可以使用;
 
-  12. [Cache](https://github.com/CandyMi/core_framework/wiki/Cache)与[DB](https://github.com/CandyMi/core_framework/wiki/DB)库库的封装, 保证持久层与缓存层的使用简洁;
+  12. [Cache](https://github.com/CandyMi/core_framework/wiki/Cache)与[DB](https://github.com/CandyMi/core_framework/wiki/DB)库的封装, 保证持久层与缓存层的使用简洁;
 
   13. 其它....	
 
@@ -54,9 +54,20 @@
 
   	...
 
-  你不仅可以在短时间内(time < 0.1s)就能启动一个你制作好的cf docker镜像, 也可以在一个集群内轻易地扩展部署.
+  你不仅可以在短时间内(time < 0.1s)就能启动一个你制作好的cf docker镜像, 也可以在集群内部轻易地扩展多个部署副本.
 
   同时如果你的内存与CPU吃紧! 你可以考虑在不影响业务的情况下用cf进行开发, 也许它可以帮你减少原有的成本。
+
+
+## 建议
+
+  在您[安装](https://github.com/CandyMi/core_framework/wiki/install)且能正常[运行](https://github.com/CandyMi/core_framework/wiki/RUN)cf后, 可以根据一下建议进一步学习. 当然您也可先参考Wiki的API Reference.
+
+  如果您还不了解cf是如何工作的！可以参考一下```script/main.lua```与其内部的一些使用示例代码文件```test_*.lua```;
+
+  如果您有很强的源码阅读能力, 可以先从```core_star.c```进行阅读跟踪; 同时参考```core.h```进行了解封装后的API与使用;
+
+  您还可以根据日志输出、代码打印等等一步一步了解cf到内部运行机制, 了解底层调用流程、判断机制、逻辑分支;
 
 
 ## 最后:

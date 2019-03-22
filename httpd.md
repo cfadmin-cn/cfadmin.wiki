@@ -10,7 +10,7 @@
 
 在cf框架未成形之初! 作者为了测试简单与方便, 自己用string库封装了基础的http server. 这可以在最初的提交代码找到. 
 
-当开发进展到底层代码封装完毕后, 所以就想到去[最大同性交友网站](https://github.com)进行咨询了解.
+当开发进展到底层代码封装完毕后, 所以就想到去[开发者交友网站](https://github.com)进行咨询了解.
 
 目前需求为对线性字符串匹配与header头部start与end poosition定位, 然后创建指定大小table组装http content.
 
