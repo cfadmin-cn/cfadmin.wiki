@@ -13,13 +13,13 @@
 
 ## 优点:
 
-  1. 基于libev的高性能事件循环与Lua语言的开发效率, 极大程度的减少开发者的开发时间与成本;
+  1. 基于libev的高性能事件循环与lua语言的开发效率, 极大程度的减少开发者的开发时间与成本;
 
-  2. 单独实现了同步非阻塞的Lua Socket(TCP与UDP), 支持IPv4与IPv6性能更高并且速度更快;
+  2. cf底层实现了自己的lua版的Socket(TCP与UDP), 支持IPv4与IPv6性能更高并且速度更快;
 
-  3. 为socket添加了ssl支持(openssl/libressl), 在使用https等协议时不用一来其他第三方代理请求;
+  3. 为socket添加了ssl支持(openssl/libressl), 在使用https等协议时不依赖第三方进行代理请求;
 
-  4. 实现了lua版的非阻塞DNS解析与缓存, 解决了长久以来libev没有内置dns库的诟病;
+  4. 实现了lua版的非阻塞DNS解析与缓存, 解决了libev没有内置dns库的诟病;
 
   5. 基于目前业界最快的picohttp解析器, 手动开启-msse4后速度更快;
 
