@@ -40,9 +40,19 @@
 
 	* [MQ API](https://github.com/CandyMi/core_framework/wiki/MQ)
 
-## 快速入门
+* Crypt API Reference
 
-* [待补充]
+	* [Crypt API](https://github.com/CandyMi/core_framework/wiki/crypt)
+
+## 快速入门与最佳实践
+
+* [Dockerfile快速构建开发环境](https://github.com/CandyMi/core_framework/wiki/Docker)
+
+* [cf web的初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
+
+* [cf web Websocket应用指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
+
+* [cf web 中间件开发指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
 
 ## 其他
 

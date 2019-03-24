@@ -202,7 +202,7 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
     return '{"code":200,"message":"ok"}' -- json string
   end)
 
-  app:listen(nil, 8080)
+  app:listen("0.0.0.0", 8080)
   app:run()
   ```
 
