@@ -52,7 +52,7 @@
 
 * [cf web Websocket应用指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
 
-* [cf web 中间件开发指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
+* [cf web 中间件开发指南](https://github.com/CandyMi/core_framework/wiki/Middleware)
 
 ## 其他
 
