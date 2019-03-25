@@ -22,6 +22,8 @@
 
 >  ```opt.content```, 此参数是smtp此次发送的邮件内容.
 
+>  ```opt.mime```, 此参数是smtp此次发送的邮件content类型, 默认为```text```, 改为```html```会被客户端解析html语法.
+
 #### 示例代码
 
 >  以下示例代码可以在script/test_mail.lua文件内找到.
@@ -38,8 +40,15 @@
 		to   = 'xwmrzg@163.com',   -- 收件人地址
 		subject = "测试邮件主题",	   -- 主题
 		SSL = true,				   -- 该端口是否安全连接端口
+		mime = 'html',			   -- 不填写该字段则为纯文本, 客户端不会解析html语法
 		content = "这是一封测试邮件!", -- 邮件内容
 	}
 
 	print(ok, err)
   ```
+
+## 最后
+
+>	mime 只有两种类型:text与html, 不支持其它mime;
+
+>	不支持发送多人邮件;
