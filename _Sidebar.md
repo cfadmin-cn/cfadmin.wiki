@@ -42,7 +42,11 @@
 
 * Crypt API Reference
 
-	* [Crypt API](https://github.com/CandyMi/core_framework/wiki/crypt)
+	* [Crypt API](https://github.com/CandyMi/core_framework/wiki/Crypt)
+
+* Mail API Reference
+
+	* [Mail API](https://github.com/CandyMi/core_framework/wiki/Mail)
 
 #### 快速入门与最佳实践
 
