@@ -50,3 +50,19 @@
 * Closing connection 0
 [candy@MacBookPro:~/Documents/core_framework]
   ```
+## 最后
+> 作者在master分支制作了一个试用镜像推送到dockerhub上, 方便大家快速下载试用. (生产环境请自行制作专属镜像)
+```bash
+candy@bogon:~/Documents/core_framework$ docker run -ti -p 8080:8080 candymi/cfweb
+Unable to find image 'candymi/cfweb:latest' locally
+latest: Pulling from candymi/cfweb
+8ba884070f61: Already exists
+96bb27abb1c4: Already exists
+9b7bcf8be16c: Already exists
+aae3ef5368d6: Already exists
+12e955618ecc: Already exists
+Digest: sha256:6e562228642c56c2162d116b0034d868e9dfb25360248d215d6da8504e26c374
+Status: Downloaded newer image for candymi/cfweb:latest
+[2019/03/25 07:28:41] - 172.17.0.1 - 172.17.0.1 - /api - 200 - time: 0.000145/Sec
+```
+> 测试容器是否正常运行```candy@bogon:~$ curl localhost:8080/api```
