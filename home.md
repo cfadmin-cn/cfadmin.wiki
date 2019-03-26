@@ -35,41 +35,51 @@
 
   12. [Cache](https://github.com/CandyMi/core_framework/wiki/Cache)与[DB](https://github.com/CandyMi/core_framework/wiki/DB)库的封装, 保证持久层与缓存层的使用简洁;
 
-  13. 其它....	
+  13. 基于文本协议实现了SMTP协议的, 支持发送文本/html[邮件](https://github.com/CandyMi/core_framework/wiki/Mail).
+
+  14. 其它....
 
 
 ## 使用场景:
 
-  cf的创作之初就是一个轻量级的开发框架! 由于其依赖非常少, 所以在cf开始运行时仅占用1M左右内存.
+>  cf的创作之初就是一个轻量级的开发框架! 由于其依赖非常少, 所以在cf开始运行时仅占用1M左右内存.
 
-  这样精巧的运行时内存占用与高效的三色gc收集器, 能很好的帮助开发者在各种开发场景下运用自如.
+>  这样精巧的运行时内存占用与高效的三色gc收集器, 能很好的帮助开发者在各种开发场景下运用自如.
 
-  cf支持多种多样的使用场景:
+>  cf支持多种多样的使用场景:
 
-  	1. 基于容器技术的微服务场景; —— 推荐
+  *  基于容器技术的微服务场景(swarm/kubernetes); —— 推荐
 
-  	2. 游戏服务器的前端代理层; 	 —— 推荐
+  *  游戏服务器的前端代理层; 	 —— 推荐
 
-  	3. 内存/CPU资源较为紧缺的云服务器; —— 推荐 
+  *  内存/CPU资源较为紧缺的云服务器; —— 推荐
 
-  	...
+  *  对性能要求较高的无状态集群;    —— 推荐
 
-  你不仅可以在短时间内(time < 0.1s)就能启动一个你制作好的cf docker镜像, 也可以在集群内部轻易地扩展多个部署副本.
+  *  海量长连接(websocket)Agent集群;  —— 推荐
 
-  同时如果你的内存与CPU吃紧! 你可以考虑在不影响业务的情况下用cf进行开发, 也许它可以帮你减少原有的成本。
+  *  ...
+
+>  你不仅可以在短时间内(time < 0.1s)就能启动一个制作好的[docker镜像](https://github.com/CandyMi/core_framework/wiki/Docker), 也可以在集群内部轻易地扩展多个部署副本.
+
+>  同时如果你的内存与CPU吃紧! 你可以考虑在不影响业务的情况下用cf进行开发, 也许它可以帮你减少原有的成本。
 
 
 ## 建议
 
-  在您正确[安装](https://github.com/CandyMi/core_framework/wiki/install)完成且能正常[运行](https://github.com/CandyMi/core_framework/wiki/RUN)cf后, 可以根据一下建议进一步学习. 当然您也可先参考Wiki的API Reference.
+  在您正确[安装](https://github.com/CandyMi/core_framework/wiki/install)且能正常[运行](https://github.com/CandyMi/core_framework/wiki/RUN)cf后, 可以根据以下建议进一步学习:
 
-  如果您还不了解cf是如何工作的！可以参考一下```script/main.lua```与使用示例代码文件```test_*.lua```以此得到帮助;
+  首先, 使用者可以看一下wiki右边的目录, 各种API文档都会在此列出. 从而帮助您快速入门.
 
-  如果您有很强的源码阅读能力, 可以先从```core_start.c```进行阅读跟踪; 同时参考```core.h```进行了解封装后的API与使用;
+  如果您还不了解cf是如何工作的！可以参考一下```script/main.lua```, 这里有个最简单的httpd实现, 帮助您快速开展web service学习;
+
+  如果您有很强的源码阅读能力, 可以先从```core_start.c```进行阅读跟踪; 同时参考```core.h```进行了解封装后的cf内部API与使用;
 
   您还可以根据日志输出、代码打印等等一步一步了解cf的内部运行机制, 了解底层调用流程、判断机制、逻辑分支;
 
 
 ## 最后:
 
-  如果你尝试使用它或正在使用它, 可以联系作者加入[Users](https://github.com/CandyMi/core_framework/wiki/Users)
+  如果你尝试使用它或正在使用它, 可以联系作者加入[Users](https://github.com/CandyMi/core_framework/wiki/Users).
+
+  如果您比较在意cf的作者开发意向, 那么您可以定期在此参考[TODO](https://github.com/CandyMi/core_framework/wiki/TODO). 以后都会在此列举出来.
