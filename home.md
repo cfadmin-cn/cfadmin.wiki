@@ -1,52 +1,50 @@
 ## 介绍:
 
-  Coreframework 是一个高性能的轻量级网络开发框架! (以下简称cf)
+>  Coreframework 是一个高性能的轻量级网络开发框架! (以下简称cf)
 
-  cf使用lua脚本语言进行服务端业务逻辑开发, lua是一门优秀的轻量级脚本语言. 由于其简单的语法与高效的运行效率, 目前各大行业都有内部使用者.
+>  cf使用lua脚本语言进行服务端业务逻辑开发, lua是一门优秀的轻量级脚本语言. 由于其简单的语法与高效的运行效率, 目前各大行业都有内部使用者.
 
-  cf在底层网络、定时器封装自C语言编写的Libev网络库, 极大程度减少C语言使用者的重复学习成本.
+>  cf在底层网络、定时器封装自C语言编写的Libev网络库, 极大程度减少C语言使用者的重复学习成本.
 
-  cf的C代码与lua封装的框架内部实现源码仅几千行，同时在源码包含了一系列中文注释方便大家阅读与code review.
+>  cf的C代码与lua封装的框架内部实现源码仅几千行，同时在源码包含了一系列中文注释方便大家阅读与code review.
 
 
 ## 优点:
 
-  1. 基于libev的高性能事件循环与lua语言的开发效率, 极大程度的减少开发者的开发时间与成本;
+  * 基于libev的高性能事件循环与lua语言的开发效率, 极大程度的减少开发者的开发时间与学习成本;
 
-  2. cf底层实现了自己的lua版的Socket(TCP与UDP), 支持IPv4与IPv6性能更高并且速度更快;
+  * cf底层实现了自己的lua版的Socket(TCP与UDP), 支持IPv4与IPv6性能更高并且速度更快;
 
-  3. 为socket添加了ssl支持(openssl/libressl), 在使用https等协议时不依赖第三方进行代理请求;
+  * 为socket添加了ssl支持(openssl/libressl), 在使用https等协议时不依赖第三方进行代理请求;
 
-  4. 实现了lua版的非阻塞DNS解析与缓存, 解决了libev没有内置dns库的诟病;
+  * 实现了lua版的非阻塞DNS解析与缓存, 解决了libev没有内置dns库的诟病;
 
-  5. 基于目前业界最快的[picohttp](https://github.com/h2o/picohttpparser)解析器, 手动开启-msse4后速度更快;
+  * 基于目前业界最快的[picohttp](https://github.com/h2o/picohttpparser)解析器, 手动开启-msse4后速度更快;
 
-  6. http body自动判断, 支持多file上传, multi-part/form-data多参数上传;
+  * http request body自动判断、支持多file上传、multi-part/form-data多参数上传;
 
-  7. 实现了Websocket协议支持([RFC6455](https://tools.ietf.org/html/rfc6455)), 内置在[httpd](https://github.com/CandyMi/core_framework/wiki/httpd)库内部;
+  * 实现了Websocket协议支持([RFC6455](https://tools.ietf.org/html/rfc6455)), 内置在[httpd](https://github.com/CandyMi/core_framework/wiki/httpd)库内部;
 
-  8. 超简单的[httpc](https://github.com/CandyMi/core_framework/wiki/httpc)库, 非常方便请求第三方接口进行数据交互(支持自定义header);
+  * 实现了超简单的[httpc](https://github.com/CandyMi/core_framework/wiki/httpc)库, 非常方便请求第三方接口进行数据交互(支持自定义header);
 
-  9. 基于redis与mqtt 相关订阅发布API实现的[MQ](https://github.com/CandyMi/core_framework/wiki/MQ), 长连接推送更加简单;
+  * 基于redis与mqtt 相关订阅发布API实现的[MQ](https://github.com/CandyMi/core_framework/wiki/MQ), 长连接推送更加简单;
 
-  10. 包含了第三方数据交换格式解析库([json](https://github.com/CandyMi/core_framework/wiki/cjson)/[xml](https://github.com/CandyMi/core_framework/wiki/xml))等;
+  * 包含了第三方数据交换格式解析库([json](https://github.com/CandyMi/core_framework/wiki/cjson)/[xml](https://github.com/CandyMi/core_framework/wiki/xml))等;
 
-  11. 包含了第三方html [template](https://github.com/CandyMi/core_framework/wiki/template)库, 不用修改就可以使用;
+  * 包含了第三方html [template](https://github.com/CandyMi/core_framework/wiki/template)库, 不用修改就可以使用;
 
-  12. [Cache](https://github.com/CandyMi/core_framework/wiki/Cache)与[DB](https://github.com/CandyMi/core_framework/wiki/DB)库的封装, 保证持久层与缓存层的使用简洁;
+  * [Cache](https://github.com/CandyMi/core_framework/wiki/Cache)与[DB](https://github.com/CandyMi/core_framework/wiki/DB)库的封装, 保证持久层与缓存层的使用简洁;
 
-  13. 基于文本协议实现了SMTP协议的, 支持发送文本/html[邮件](https://github.com/CandyMi/core_framework/wiki/Mail).
+  * 基于文本协议实现了SMTP协议的, 支持发送文本/html[邮件](https://github.com/CandyMi/core_framework/wiki/Mail).
 
-  14. 其它....
+  * 其它....
 
 
 ## 使用场景:
 
 >  cf的创作之初就是一个轻量级的开发框架! 由于其依赖非常少, 所以在cf开始运行时仅占用1M左右内存.
-
->  这样精巧的运行时内存占用与高效的三色gc收集器, 能很好的帮助开发者在各种开发场景下运用自如.
-
->  cf支持多种多样的使用场景:
+    
+>  因为精巧的运行时内存占用与高效的三色gc收集器, 能很好的帮助开发者在各种开发场景下运用自如. cf支持多种多样的使用场景:
 
   *  基于容器技术的微服务场景(swarm/kubernetes); —— 推荐
 
@@ -67,19 +65,19 @@
 
 ## 建议
 
-  在您正确[安装](https://github.com/CandyMi/core_framework/wiki/install)且能正常[运行](https://github.com/CandyMi/core_framework/wiki/RUN)cf后, 可以根据以下建议进一步学习:
+>  在您正确[安装](https://github.com/CandyMi/core_framework/wiki/install)且能正常[运行](https://github.com/CandyMi/core_framework/wiki/RUN)cf后, 可以根据以下建议进一步学习:
 
-  首先, 使用者可以看一下wiki右边的目录, 各种API文档都会在此列出. 从而帮助您快速入门.
+>  *  首先, 使用者可以看一下wiki右边的目录, 各种API文档都会在此列出. 从而帮助您快速入门.
 
-  如果您还不了解cf是如何工作的！可以参考一下```script/main.lua```, 这里有个最简单的httpd实现, 帮助您快速开展web service学习;
+>  *  如果您还不了解cf是如何工作的！可以参考一下```script/main.lua```, 这里有最简单的httpd实现, 帮助您快速开展web service学习;
 
-  如果您有很强的源码阅读能力, 可以先从```core_start.c```进行阅读跟踪; 同时参考```core.h```进行了解封装后的cf内部API与使用;
+>  *  如果您有很强的源码阅读能力, 可以先从```core_start.c```进行阅读跟踪; 同时参考```core.h```进行了解封装后的cf内部API与使用;
 
-  您还可以根据日志输出、代码打印等等一步一步了解cf的内部运行机制, 了解底层调用流程、判断机制、逻辑分支;
+>  *  您还可以根据日志输出、代码打印等等一步一步了解cf的内部运行机制, 了解底层调用流程、判断机制、逻辑分支;
 
 
 ## 最后:
 
-  如果你尝试使用它或正在使用它, 可以联系作者加入[Users](https://github.com/CandyMi/core_framework/wiki/Users).
+>  如果你尝试使用它或正在使用它, 可以联系作者加入[Users](https://github.com/CandyMi/core_framework/wiki/Users).
 
-  如果您比较在意cf的作者开发意向, 那么您可以定期在此参考[TODO](https://github.com/CandyMi/core_framework/wiki/TODO). 以后都会在此列举出来.
+>  如果您比较在意cf的作者开发意向, 那么您可以定期在此参考[TODO](https://github.com/CandyMi/core_framework/wiki/TODO). 以后都会在此列举出来.
