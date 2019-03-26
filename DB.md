@@ -22,7 +22,6 @@
 
   	5. database = 'use db', 可选(optional)
 
-
   此方法的返回值(true)用来判断是否初始化成功, 初始化失败将会进行重复尝试. 到达最大尝试次数后会抛出异常.
 
   由于会抛出异常, 所以在初始化阶段如果有业务需要请自行用```pcall```或者```xpcall```封装.
@@ -41,7 +40,7 @@
 
   DB.query方法与mysql库原始的query方法不同之处在于DB.query支持连接池、断线重连、自动生命周期管理.
 
-#### DB.select
+#### DB.select(fields)
 
   DB初始化完成后即可使用, 否则将会出现不可预料的错误.
 
@@ -87,7 +86,7 @@
 
   	此方法有2个返回值, ret为结果集(list)或者nil, err为当ret为nil时的错误信息(string)
 
-#### DB.update
+#### DB.update(db_name)
 
   DB初始化完成后即可使用, 否则将会出现不可预料的错误.
 
@@ -109,7 +108,7 @@
 
   此方法有2个返回值, ret为结果集(list)或者nil, err为当ret为nil时的错误信息(string)
 
-#### DB.insert
+#### DB.insert(db_name)
 
   DB初始化完成后即可使用, 否则将会出现不可预料的错误.
 
@@ -127,7 +126,7 @@
 
   此方法有2个返回值, ret为结果集(list)或者nil, err为当ret为nil时的错误信息(string)
 
-#### DB.delete
+#### DB.delete(db_name)
 
   DB初始化完成后即可使用, 否则将会出现不可预料的错误.
 
@@ -149,6 +148,4 @@
 
   DB库不需要进行class初始化, 因为在实现之初未使用class对象进行构造; 所以可以在任何地方进行初始化;
 
-  DB库满足大部分日常SQL查询与联合查询相关使用;
-
-  具体使用方法可参考```scrit/test_DB.lua```示例.
+  DB库满足大部分日常SQL查询与联合查询相关使用; 具体使用方法可参考```scrit/test_DB.lua```示例.
