@@ -14,6 +14,12 @@
 
 ## 效果图
 
-	[部署面板](images/cf-k8s-dashboard.png)
+  ![部署面板](images/cf-k8s-dashboard.png)
 
-	[pod日志](images/cf-k8s-dashboard.png)
+
+
+  ![状态面板](images/cf-k8s-info.png)
+
+
+
+  ![pod日志](images/cf-k8s-log.png)

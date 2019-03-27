@@ -50,9 +50,11 @@
 
 #### 快速入门与最佳实践
 
-* [Dockerfile快速构建开发环境](https://github.com/CandyMi/core_framework/wiki/Docker)
+* 容器部署
 
-* [cf在k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
+	* [Dockerfile快速构建开发环境](https://github.com/CandyMi/core_framework/wiki/Docker)
+
+	* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
 
 * [cf web的初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
 
