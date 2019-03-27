@@ -52,6 +52,8 @@
 
 * [Dockerfile快速构建开发环境](https://github.com/CandyMi/core_framework/wiki/Docker)
 
+* [cf在k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
+
 * [cf web的初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
 
 * [cf web Websocket应用指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
