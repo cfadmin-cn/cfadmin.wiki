@@ -105,7 +105,7 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 	local http = require "httpd.http"
 
 	app:before(function(content)
-		if content.METHOD == 'GET' then
+		if content.method == 'GET' then
 			return http.ok()
 		end
 		return http.throw(401, '<h1>未授权</h1>')

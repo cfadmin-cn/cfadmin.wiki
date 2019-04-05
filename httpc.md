@@ -14,7 +14,7 @@
 
 #### httpc的全局TIMEOUT时间
 
-  全局超时时间为__TIMEOUT__, 默认为15秒.
+  全局超时时间为__TIMEOUT__, 默认为15秒(全局设置无法修改, 可根据每个httpc请求修改超时时间).
 
 #### httpc.get(domain, HEADER, ARGS, TIMEOUT)
 
