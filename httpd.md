@@ -102,7 +102,7 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
   这个方法一般可用于设计业务中间件、准入认证、行为收集等等; 具体使用方法参见main.lua示例.
 
   ```lua
-	local http = require "http"
+	local http = require "httpd.http"
 
 	app:before(function(content)
 		if content.METHOD == 'GET' then
@@ -209,7 +209,7 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 ## httpd 请求日志格式:
 
   ```log
-  [年/月/日 时:分:秒] - [ip] - [x-real-ip] - [path] - [http code] - [request handle timeline]
+  [年/月/日 时:分:秒] - [ip] - [x-real-ip] - [path] - [method] - [http code] - [request handle timeline]
   ```
 
 ## httpd request的 content 内容
