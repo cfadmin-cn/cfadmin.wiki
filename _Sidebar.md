@@ -52,7 +52,7 @@
 
 * 容器部署
 
-	* [Dockerfile快速构建开发环境](https://github.com/CandyMi/core_framework/wiki/Docker)
+	* [cf 在Docker的应用](https://github.com/CandyMi/core_framework/wiki/Docker)
 
 	* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
 
