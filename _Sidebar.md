@@ -10,6 +10,14 @@
 
 #### 使用手册
 
+* cf API Reference
+
+	* [cf API](https://github.com/CandyMi/core_framework/wiki/cf)
+
+* System API Reference
+
+	* [system API](https://github.com/CandyMi/core_framework/wiki/System)
+
 * HTTP API Reference
 
 	* [httpd API](https://github.com/CandyMi/core_framework/wiki/httpd)
