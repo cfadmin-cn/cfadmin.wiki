@@ -1,4 +1,4 @@
-##  使用Dockerfile快速构建开发环境
+## 使用Dockerfile快速构建开发环境
 
 >	在如今容器技术大行其道的世界里, 想比较知名的中间件、代理、开发框架都有自己的容器镜像.
 	作者为使用者提供了一个最简单的Dockerfile, 方便大家根据实际使用情况修改与发布公有或私有镜像. 同时帮助项目管理者可靠的进行项目内容进行版本管理与发布.
@@ -53,9 +53,31 @@
 [candy@MacBookPro:~/Documents/core_framework]
 ```
 
+## 使用docker-compose实现接入层(代理)服务(业务)分离
+
+> 当大家使用Docker在构建生产环境的时候, 一般会在开发框架前端使用代理软件(7层或4层)进行业务隔离与划分.
+实际使用各类开发框架都时候基本上都会建立一套约定的http preix path, 例如: ```/api/login```, ```/api/products```.
+
+> 有了这些(或更详细)约定的前缀, 可以很清晰的划分出接口的作用/同时也方便项目的维护.事实上作者当初在自己的业务中也考虑到这点, 以下是一种最基础的7层Proxy方案:
+  ```
+                     cfadmin.io/api -> cf httpd api
+  (cfadmin.io) nginx ->
+                     cfadmin.io/ws  -> cf http websocket
+  ```
+>  docker-compose编排文件使用nginx作为前端接入层, 将cf容器link到代理内部. 这样做的好处在于:
+
+  * 消除语言/框架之间的隔离, 方便使用者清晰的组合实际业务.
+
+  * 更加方便的管理自己的服务器, 也是Devops的最佳选择.
+
+  * 为构建高性能、可扩展的架构打下基础.
+
+>  同时, docker-compose编排文件还给出了一份基于前、后端分离后的前端代理示例, 方便大家参考.<br><br>
+>  注意: 以上具体配置文件与docker-compose编排文件都可在```docker```目录下找到.
+
 ## 最后
 
->	作者在master分支制作了一个试用镜像推送到dockerhub上, 方便大家快速下载试用. (生产环境请自行制作专属镜像)
+>	作者使用cf的master分支制作了一个试用镜像推送到dockerhub上, 方便大家快速下载试用. (生产环境建议自行制作专属镜像)
 
 ```bash
 [candy@bogon:~/Documents/core_framework] $ docker run -ti -p 8080:8080 candymi/cfweb
@@ -71,4 +93,4 @@ Status: Downloaded newer image for candymi/cfweb:latest
 [2019/03/25 07:28:41] - 172.17.0.1 - 172.17.0.1 - /api - 200 - time: 0.000145/Sec
 ```
 
-> 测试容器是否正常运行```candy@bogon:~$ curl localhost:8080/api```
+> 测试容器内的服务是否正常运行: ```curl localhost:8080/api```
