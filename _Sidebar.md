@@ -56,11 +56,11 @@
 
 	* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
 
-* [cf web的初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
+* [cf web初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
 
-* [cf web Websocket应用指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
+* [cf web中间件开发指南](https://github.com/CandyMi/core_framework/wiki/Middleware)
 
-* [cf web 中间件开发指南](https://github.com/CandyMi/core_framework/wiki/Middleware)
+* [cf Websocket应用指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
 
 #### 其他
 
