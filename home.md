@@ -13,7 +13,7 @@
 
 ## 优点:
 
-  * 基于libev的高性能事件循环与lua语言的开发效率, 极大程度的减少开发者的开发时间与学习成本;
+  * 基于libev的高性能事件循环结合lua语言的开发效率, 极大程度的减少开发者的开发时间与学习成本;
 
   * cf底层实现了自己的lua版的Socket(TCP与UDP), 支持IPv4与IPv6性能更高并且速度更快;
 
@@ -35,18 +35,22 @@
 
   * 包含了第三方html [template](https://github.com/CandyMi/core_framework/wiki/template)库, 不用修改就可以使用;
 
-  * [Cache](https://github.com/CandyMi/core_framework/wiki/Cache)与[DB](https://github.com/CandyMi/core_framework/wiki/DB)库的封装, 保证持久层与缓存层的使用简洁;
+  * 封装[Cache](https://github.com/CandyMi/core_framework/wiki/Cache)与[DB](https://github.com/CandyMi/core_framework/wiki/DB)库, 提供断线重连、连接池等基础设施;
 
-  * 基于文本协议实现了SMTP协议的, 支持发送文本/html[邮件](https://github.com/CandyMi/core_framework/wiki/Mail).
+  * 实现了SMTP协议的, 支持发送text/html[邮件](https://github.com/CandyMi/core_framework/wiki/Mail).
 
   * 其它....
 
 
 ## 使用场景:
 
->  cf的创作之初就是一个轻量级的开发框架! 由于其依赖非常少, 所以在cf开始运行时仅占用1M左右内存.
-    
->  因为精巧的运行时内存占用与高效的三色gc收集器, 能很好的帮助开发者在各种开发场景下运用自如. cf支持多种多样的使用场景:
+>  cf的是一个非常轻量级的开发框架, 除去底层的基本本所需依赖库. 运行时仅需1M内存.
+
+>  cf由于其依赖库非常少, 能显著减少您的学习成本并且能非轻松的搭建自己的前、后端分离开发架构.
+
+>  lua语言由于其精巧的设计与高效的运行时与开发效率, 非常适合在一些基于对性能有一定要求的场景内使用.
+
+>  cf支持多种多样的使用场景:
 
   *  基于容器技术的微服务场景(swarm/kubernetes); —— 推荐
 

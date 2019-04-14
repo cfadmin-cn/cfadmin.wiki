@@ -1,4 +1,4 @@
-### crypt库
+## crypt库
 
 crypt库fork来自[此处](https://github.com/cloudwu/skynet/tree/master/lualib-src). cf仅对其文件进行合并方便编译.
 
@@ -14,3 +14,7 @@ crypt库fork来自[此处](https://github.com/cloudwu/skynet/tree/master/lualib-
 	"sha1", "hmac_sha1",
 	"hmac_hash", "xor_str"
   ```
+
+## API导入方式
+
+>   ```local crypt = require "crypt"```
