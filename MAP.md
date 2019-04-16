@@ -20,15 +20,25 @@
 
 	    2.6 Redis
 
-	3. 工具
+			2.7 SMTP
 
-	    3.1 Timer(定时器)
+	3. 库
 
-	    3.2 task(异步协程)
+		  3.1 cf (协程/定时器)
 
-	    3.3 DB(MySQL封装)
+			3.2 system
 
-	    3.4 Cache(Redis封装)
+			3.3 Cache
+
+			3.4 DB
+
+			3.5 MQ
+
+			3.6 xml/json
+
+			3.7 template
+
+			3.8 email
 
 	4. 测试文件
 
@@ -36,12 +46,12 @@
 
 ## cf项目结构介绍
 
-	1. luaclib (cf 第三方与内置c库的路径)
+	1. luaclib (cf 第三方与内置c库目录)
 
-	2. lualib  (cf 第三方与内置lua库的路径)
+	2. lualib  (cf 第三方与内置lua库的目录)
 
-	3. script  (使用者的代码文件夹, main.lua文件味入口文件, 必须包含)
+	3. script  (代码文件夹, 必须包含script/main.lua文件为入口文件)
 
-	4. src 	   (包含所有cf封装的核心文件)
+	4. src 	   (包含所有cf的C源码核心文件)
 
-	5. cfadmin cf框架启动文件, 编译完成后会自动生成
+	5. cfadmin cf框架启动文件, 编译完成后会自动在当前文件夹的根目录生成
