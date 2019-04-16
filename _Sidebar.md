@@ -10,7 +10,7 @@
 
 #### 使用手册
 
-* lua Class Reference
+* class API Reference
 
 	* [class API](https://github.com/CandyMi/core_framework/wiki/class)
 
