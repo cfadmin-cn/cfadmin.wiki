@@ -2,7 +2,7 @@
 
 crypt库fork来自[此处](https://github.com/cloudwu/skynet/tree/master/lualib-src). cf仅对其文件进行合并方便编译.
 
-目前支持的算法如下:
+目前支持的加密算法如下:
 
   ```lua
 	"hashkey", "randomkey",
