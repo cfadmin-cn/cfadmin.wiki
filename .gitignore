@@ -1,0 +1,8 @@
+# Code Edit
+.vscode
+.DS_Store
+thumbs.db
+
+# Kernel Module Compile Results
+*.mod*
+*.cmd
