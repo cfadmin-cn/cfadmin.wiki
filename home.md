@@ -1,4 +1,13 @@
 <p>
+  <a href="https://github.com/CandyMi/core_framework/blob/master/LICENSE">
+  <img src="https://img.shields.io/badge/license-BSD-brightgreen.svg"></a>
+  <a href="https://www.lua.org/">
+  <img src="https://img.shields.io/badge/Language-Lua-blue.svg"></a>
+  <a href="https://github.com/CandyMi">
+  <img src="https://img.shields.io/badge/Author-CandyMi-red.svg"></a>
+</p>
+
+<p>
   <img src="https://raw.githubusercontent.com/wiki/CandyMi/core_framework/images/cfadmin.png" height="20%" width="20%"/ >
 </p>
 
