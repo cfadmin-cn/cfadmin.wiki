@@ -1,3 +1,8 @@
+<p>
+  <img src="https://raw.githubusercontent.com/wiki/CandyMi/core_framework/images/cfadmin.png" height="20%" width="20%"/ >
+</p>
+
+
 ## 介绍:
 
 >  cf全称为: CoreFramework, 是一个基于libev的Lua网络开发框架. (以下简称cf)
