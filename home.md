@@ -2,6 +2,7 @@
   <img src="https://raw.githubusercontent.com/wiki/CandyMi/core_framework/images/cfadmin.png" height="20%" width="20%"/ >
 </p>
 
+> 欢迎您来到cf框架wiki首页!
 
 ## 介绍:
 
