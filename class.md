@@ -12,16 +12,15 @@
 
 ## cf的class的运行流程
 
-#### 1. 定义一个class.
+  1. 定义一个class.
 
-#### 2. 添加用户自定义方法.
+  2. 添加用户自定义方法.
 
-#### 3. 等待用户使用class进行创建.
+  3. 等待用户使用class进行创建.
 
-#### 4. 使用new方法根据类来创建一个对象.
+  4. 使用new方法根据类来创建一个对象.
 
-#### 5. 操作对象.
-
+  5. 操作对象.
 
 ## cf如何使用class
 
@@ -35,6 +34,7 @@
 #### 2. 创建一个基本的lua class
 
   ```lua
+  local class = require "class"
   local Humen = class("Humen")
 
   function Humen:ctor(opt)
@@ -47,6 +47,7 @@
 #### 3. 初始化lua class
 
   ```lua
+  local class = require "class"
   local Humen = class("Humen")
 
   function Humen:ctor(opt)
@@ -64,6 +65,7 @@
 #### 4. 为class增加一些方法
 
   ```lua
+  local class = require "class"
   local Humen = class("Humen")
 
   function Humen:ctor(opt)
@@ -86,6 +88,7 @@
 #### 5. 为class的自定义方法添加一些接受参数
 
   ```lua
+  local class = require "class"
   local Humen = class("Humen")
 
   function Humen:ctor(opt)
