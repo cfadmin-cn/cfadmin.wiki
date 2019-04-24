@@ -30,4 +30,4 @@ xml2lua库fork来自[此处](https://github.com/manoelcampos/xml2lua)
 
   0.2及之前的版本直接导入即可.
 
-  0.2之后的版本在导入到时候增加'xml2lua的头部路径即可'.
+  0.2之后的版本在导入到时候增加```xml2lua```的头部路径即可'.
