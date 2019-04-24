@@ -73,6 +73,6 @@ return websocket
 
 ### 最后
 
->   on_open函数如无法返回, 会造成ws class 无法响应回调. (例如mq:on如果连接不上就不会返回)
+>   on_open函数如无法返回, 会造成ws class 无法响应客户端的请求回调. (例如mq:on如果连接不上就不会返回)
 
 >   上述所有代码可以在```script```文件夹内找到.

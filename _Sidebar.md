@@ -22,6 +22,10 @@
 
 	* [system API](https://github.com/CandyMi/core_framework/wiki/System)
 
+* PEG API Reference
+
+	* [lpeg API](https://github.com/CandyMi/core_framework/wiki/lpeg)
+
 * HTTP API Reference
 
 	* [httpd API](https://github.com/CandyMi/core_framework/wiki/httpd)

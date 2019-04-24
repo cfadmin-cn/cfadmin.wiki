@@ -1,8 +1,6 @@
 ## xml2lua库
 
-xml2lua库fork来自[此处](https://github.com/manoelcampos/xml2lua);
-
-cf会不定期更新第三方库的
+xml2lua库fork来自[此处](https://github.com/manoelcampos/xml2lua)
 
 ### xml2lua
 
