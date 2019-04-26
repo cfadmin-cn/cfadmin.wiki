@@ -70,7 +70,15 @@
 
 	* [cf 在Docker的应用](https://github.com/CandyMi/core_framework/wiki/Docker)
 
-	* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
+	* 负载均衡
+
+		* [Nginx](https://github.com/CandyMi/core_framework/wiki/nginx)
+
+		* [traefik](https://github.com/CandyMi/core_framework/wiki/traefik)
+
+	* 集群
+
+		* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
 
 * [cf web初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
 
