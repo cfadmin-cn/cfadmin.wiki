@@ -72,9 +72,9 @@
 
 	* 负载均衡
 
-		* [Nginx](https://github.com/CandyMi/core_framework/wiki/nginx)
+		* [Nginx 负载均衡](https://github.com/CandyMi/core_framework/wiki/nginx)
 
-		* [traefik](https://github.com/CandyMi/core_framework/wiki/traefik)
+		* [traefik 负载均衡](https://github.com/CandyMi/core_framework/wiki/traefik)
 
 	* 集群
 
