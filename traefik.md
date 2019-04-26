@@ -1,4 +1,4 @@
-## traefik
+## Traefik
 
   traefik是一个http反向代理、负载均衡工具.
 
@@ -6,7 +6,7 @@
 
   traefik支持多种容器框架(docker compose、Swarm、k8s、Mesos), 能识别API后台热更新配置.
 
-## traefik作为cf集群的负载均衡器
+## Traefik作为cf集群的负载均衡器
 
   首先, 我们使用一份最简单的docker-compose文件启动traefik.
 
@@ -57,7 +57,7 @@
       - local
 ```
 
-  traefik与需要代理的容器之间必须网络互通. 否则会出现`gateway timeout`的错误提示.
+  Traefik与需要代理的容器之间必须网络互通. 否则会出现`gateway timeout`的错误提示.
 
 ```yaml
 # version: "2"
@@ -67,9 +67,9 @@ networks:
     driver: bridge
 ```
 
-## traefik与cf结合的动态扩容.
+## Traefik与cf结合的动态扩容.
 
-#### 1. 启动traefik + cf.
+#### 1. 启动Traefik + cf.
 
   让我们进入cf的docker文件夹下. 这里已有了一份完整的`docker-compose-with-traefik.yaml`文件.
 
@@ -100,7 +100,7 @@ WebApp_1    | [2019/04/26 10:33:59] - 172.31.0.2 - 172.31.0.1 - /api/login - GET
 
   可以看到, 集群已经正常启动了.
 
-#### 2. traefik + cf的集群动态扩容
+#### 2. Traefik + cf的集群动态扩容
 
   前面介绍过, traefik可以动态更新配置进行扩容(收缩). 那么在哪可以体现呢?
 
@@ -133,7 +133,7 @@ cb53cb7c5892        candymi/cfweb:latest   "./cfadmin"              About a minu
 
   由此可以看出WebApp扩容已经完成. 现在可以在`http://localhost:8080/dashboard/`看到, backend-WebApp的Server数量已经有3个了.
 
-#### 3. 测试traefik+cf负载均衡.
+#### 3. 测试Traefik + cf负载均衡.
 
   traefik默认使用rr算法对后端服务进行负载均衡代理.
 
@@ -155,4 +155,4 @@ WebApp_2    | [2019/04/26 11:00:24] - 192.168.16.4 - 192.168.16.1 - /api/login -
 
   1. Websocket不需要进行额外配置.
 
-  2. 如有特殊Header pass要求, 请自行查阅traefik文档.
+  2. 如有特殊Header pass要求, 请自行查阅Traefik文档.

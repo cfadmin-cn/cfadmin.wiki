@@ -149,7 +149,7 @@ Attaching to docker_WebApp2_1, docker_WebApp1_1, docker_WebApp3_1, docker_WebPro
 
   如果启动没有任何问题后, 我们可以尝试使用curl进行测试.
 
-```
+```bash
 WebApp1_1   | [2019/04/26 11:46:06] - 192.168.32.1 - 192.168.32.1 - /api/login - GET - 200 - req_time: 0.000249/Sec
 WebProxy_1  | 192.168.32.1 - - [26/Apr/2019:11:46:06 +0000] "GET /api/login HTTP/1.1" 200 46 "-" "curl/7.54.0" "req_time:[0.001/Sec]" "upstream_time:[0.000/Sec]"
 WebApp2_1   | [2019/04/26 11:46:07] - 192.168.32.1 - 192.168.32.1 - /api/login - GET - 200 - req_time: 0.000230/Sec
