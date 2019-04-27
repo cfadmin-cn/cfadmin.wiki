@@ -64,6 +64,10 @@
 
 	* [Mail API](https://github.com/CandyMi/core_framework/wiki/Mail)
 
+* Logging API Reference
+
+	* [Logging API](https://github.com/CandyMi/core_framework/wiki/logging)
+
 #### 快速入门与最佳实践
 
 * 容器部署
