@@ -8,9 +8,9 @@
 
 ---
 
-#### Cache.init(opt)
+#### Cache:new(opt)
 
-  使用Cache.init进行初始化, opt参数是一个lua table. 请根据实际情况传入如下字段:
+  使用new方法进行初始化, opt参数是一个lua table. 请根据实际情况传入如下字段:
 
   	1. host = 'redis server主机名或者ip地址'
 
@@ -22,10 +22,16 @@
 
     5. max = 100 指定最大redis session连接数
 
-
-  此方法的返回值(true)用来判断是否初始化成功, 初始化失败将会进行重复尝试. 到达最大尝试次数后会抛出异常.
-
-  由于会抛出异常, 所以在初始化阶段如果有业务需要请自行用```pcall```或者```xpcall```封装.
+  ```lua
+  local Cache = require "Cache"
+  local cache = Cache:new({
+    host = 'localhost',
+    port = 6379,
+    auth = nil or 'your auth',
+    db = nil or 0,
+    max = 100, -- 不建议超过这个数
+  })
+  ```
 
 #### 支持大部分的redis API
 
