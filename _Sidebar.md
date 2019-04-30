@@ -1,12 +1,12 @@
 #### 介绍
 
-* [CF是什么?](https://github.com/CandyMi/core_framework/wiki/home)
+* [cf是什么?](https://github.com/CandyMi/core_framework/wiki/home)
 
-* [CF使用到的技术栈?](https://github.com/CandyMi/core_framework/wiki/MAP)
+* [cf使用到的技术栈?](https://github.com/CandyMi/core_framework/wiki/MAP)
 
-* [CF如何安装?](https://github.com/CandyMi/core_framework/wiki/install)
+* [cf如何安装?](https://github.com/CandyMi/core_framework/wiki/install)
 
-* [CF如何运行?](https://github.com/CandyMi/core_framework/wiki/RUN)
+* [cf如何运行?](https://github.com/CandyMi/core_framework/wiki/RUN)
 
 #### 使用手册
 
@@ -94,6 +94,6 @@
 
 * [Q & A](https://github.com/CandyMi/core_framework/wiki/QA)
 
-* [谁在使用](https://github.com/CandyMi/core_framework/wiki/Users)
+* [谁在使用cf](https://github.com/CandyMi/core_framework/wiki/Users)
 
 * [TODO](https://github.com/CandyMi/core_framework/wiki/TODO)
