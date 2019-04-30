@@ -6,7 +6,7 @@ xml2lua库fork来自[此处](https://github.com/manoelcampos/xml2lua)
 
   为了简化xml2lua由于结构问题, 作者将xml2lua转移到了xml2lua文件夹内并且封装了最精简的api用于日常使用.
 
-  这样的还出是不用面对无wiki的问题, 引用就使用.
+  这样的好处是不用面对xml2lua无wiki的问题, 引用就使用.
 
 #### xml2lua 导入
 
@@ -28,6 +28,6 @@ xml2lua库fork来自[此处](https://github.com/manoelcampos/xml2lua)
 
 #### 如何使用xml2lua 原生api
 
-  0.2及之前的版本直接导入即可.
+  0.2及之前的版本需要用xml2lua的原始API.
 
-  0.2之后的版本在导入到时候增加```xml2lua```的头部路径即可'.
+  0.2之后的版本在导入到时候增加```xml2lua```的头部路径, 面对上述API即可.
