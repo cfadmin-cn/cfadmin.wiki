@@ -22,6 +22,8 @@
 
   	5. database = 'use db', 可选(optional)
 
+    5. charset = 'utf8', 可选(optional)
+
   ```lua
   local DB = require "DB"
   local db = DB:new({
@@ -30,6 +32,7 @@
     username = 'root',
     username = 'password',
     database = 'mysql',
+    charset = 'utf8mb4', -- 默认为utf8, 请确保此致与table encoding一致,否则可能会出现插入乱码的情况.
     max = 100, -- 不建议超过这个数
   })
   ```
@@ -193,6 +196,54 @@
   DB库满足大部分日常SQL查询与联合查询相关使用;
 
   DB库的具体使用方法, 请参考```scrit/test_DB.lua```示例;
+
+  DB库的charset编码表支持字段如下:
+  ```lua
+  local map = {
+      _default  = 0,
+      big5      = 1,
+      dec8      = 3,
+      cp850     = 4,
+      hp8       = 6,
+      koi8r     = 7,
+      latin1    = 8,
+      latin2    = 9,
+      swe7      = 10,
+      ascii     = 11,
+      ujis      = 12,
+      sjis      = 13,
+      hebrew    = 16,
+      tis620    = 18,
+      euckr     = 19,
+      koi8u     = 22,
+      gb2312    = 24,
+      greek     = 25,
+      cp1250    = 26,
+      gbk       = 28,
+      latin5    = 30,
+      armscii8  = 32,
+      utf8      = 33,
+      ucs2      = 35,
+      cp866     = 36,
+      keybcs2   = 37,
+      macce     = 38,
+      macroman  = 39,
+      cp852     = 40,
+      latin7    = 41,
+      utf8mb4   = 45,
+      cp1251    = 51,
+      utf16     = 54,
+      utf16le   = 56,
+      cp1256    = 57,
+      cp1257    = 59,
+      utf32     = 60,
+      binary    = 63,
+      geostd8   = 92,
+      cp932     = 95,
+      eucjpms   = 97,
+      gb18030   = 248
+  }
+  ```
 
 ## 注意
 
