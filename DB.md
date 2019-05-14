@@ -22,7 +22,7 @@
 
   	5. database = 'use db', 可选(optional)
 
-    5. charset = 'utf8', 可选(optional)
+    6. charset = 'utf8', 可选(optional)
 
   ```lua
   local DB = require "DB"
@@ -32,7 +32,7 @@
     username = 'root',
     username = 'password',
     database = 'mysql',
-    charset = 'utf8mb4', -- 默认为utf8, 请确保此致与table encoding一致,否则可能会出现插入乱码的情况.
+    charset = 'utf8mb4', -- 默认为utf8, 请确保此致与table encoding一致, 否则可能会出现插入乱码的情况.
     max = 100, -- 不建议超过这个数
   })
   ```
