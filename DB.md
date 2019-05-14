@@ -197,7 +197,7 @@
 
   DB库的具体使用方法, 请参考```scrit/test_DB.lua```示例;
 
-  DB库的charset编码表支持字段如下:
+  DB库的charset编码表支持字段如下, 请再charset字段内填写如下Key :
   ```lua
   local map = {
       _default  = 0,
@@ -246,8 +246,6 @@
   ```
 
 ## 注意
-
-注意:
 
   1. DB封装到四大标准语句方法不可改变顺序, 否则程序将会抛出异常.
 
