@@ -61,20 +61,6 @@
 
   此方法在连接成功后返回true.
 
-#### db:query(SQL)
-
-  DB初始化完成后即可使用, 否则会提示使用者先初始化.
-
-  DB:query为原始SQL使用方法, 参数SQL为一个字符串类型; 方便在四大标准查询语句无法满足需求时使用.
-
-  使用示例:
-
-  ```lua
-  db:query("show variables like 'wait_timeout'")
-  ```
-
-  db:query方法与mysql库原始的query方法不同之处在于db:query支持连接池、断线重连、自动生命周期管理.
-
 #### db:select(fields)
 
   DB初始化完成后即可使用, 否则会提示使用者先初始化.
@@ -189,6 +175,35 @@
 
     2. err, ret为nil时err错误信息(string), 否则err为delete附带信息;
 
+#### db:query(SQL)
+
+  DB初始化完成后即可使用, 否则会提示使用者先初始化.
+
+  db:query方法为了在上述四大标准查询语句无法满足需求时使用.
+
+  db:query的参数SQL是一个字符串类型, 内部为原始SQL语句字符串且支持多行表示法, 如:
+    ```lua
+      db:query([[
+      SELECT
+        XXX,
+        XXX,
+        XXX,
+      FROM mysql.user
+      WHERE
+        1 = 1
+      ORDER BY id, name DESC
+      LIMIT 0, 100
+      ]])
+    ```
+
+  使用示例:
+
+  ```lua
+  db:query("show variables like 'wait_timeout'")
+  ```
+
+  db:query方法与mysql库原始的query方法不同之处在于db:query支持连接池、断线重连、自动生命周期管理.
+
 ## 其它
 
   DB库由class库创建而来. DB库仅作为数据库操作语句;
@@ -197,7 +212,7 @@
 
   DB库的具体使用方法, 请参考```scrit/test_DB.lua```示例;
 
-  DB库的charset编码表支持字段如下, 请再charset字段内填写如下Key :
+  DB库的charset编码表支持字段如下, 连接使用的charset属性请填写如下Key :
   ```lua
   local map = {
       _default  = 0,
@@ -247,8 +262,10 @@
 
 ## 注意
 
-  1. DB封装到四大标准语句方法不可改变顺序, 否则程序将会抛出异常.
+  1. DB封装到四大标准语句方法不可改变顺序, 否则将会抛出异常.
 
-  2. 最后必须加上excute为最终执行语句, 否则sql将不会被最终执行.
+  2. 非query方法最后必须加上excute为最终执行语句, 否则sql将不会被最终执行.
 
-  3. MySQL8.0以上版本使用新版加密方式导致连接失败, 请手动更改支持为:```mysql_native_password```.
+  3. 如果在能力许可的情况下建议适用Query编写原始SQL语句(性能也会更好);
+
+  4. MySQL8.0以上版本使用新版加密方式导致连接失败, 请手动更改支持为:```mysql_native_password```.
