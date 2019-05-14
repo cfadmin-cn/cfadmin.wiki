@@ -182,19 +182,20 @@
   db:query方法为了在上述四大标准查询语句无法满足需求时使用.
 
   db:query的参数SQL是一个字符串类型, 内部为原始SQL语句字符串且支持多行表示法, 如:
-    ```lua
-      db:query([[
-      SELECT
-        XXX,
-        XXX,
-        XXX,
-      FROM mysql.user
-      WHERE
-        1 = 1
-      ORDER BY id, name DESC
-      LIMIT 0, 100
-      ]])
-    ```
+
+  ```lua
+    db:query([[
+    SELECT
+      XXX,
+      XXX,
+      XXX,
+    FROM mysql.user
+    WHERE
+      1 = 1
+    ORDER BY id, name DESC
+    LIMIT 0, 100
+    ]])
+  ```
 
   使用示例:
 
@@ -213,7 +214,7 @@
   DB库的具体使用方法, 请参考```scrit/test_DB.lua```示例;
 
   DB库的charset编码表支持字段如下, 连接使用的charset属性请填写如下Key :
-  
+
   ```lua
   local map = {
       _default  = 0,
