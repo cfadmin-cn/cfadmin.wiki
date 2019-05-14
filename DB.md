@@ -213,6 +213,7 @@
   DB库的具体使用方法, 请参考```scrit/test_DB.lua```示例;
 
   DB库的charset编码表支持字段如下, 连接使用的charset属性请填写如下Key :
+  
   ```lua
   local map = {
       _default  = 0,
