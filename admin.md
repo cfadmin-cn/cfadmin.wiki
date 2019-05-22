@@ -1,0 +1,155 @@
+## admin库
+
+  目前为止, lua生态内唯一的通用Web后台管理系统开发库.
+
+## 起因
+
+  开发者在使用各类Lua后端开发框架都时候, 业务的繁杂无意占了中间许多开发时间.
+
+  即使是不同的项目也都会遇到一个问题: <b>需要一个后台管理系统来对相关数据进行统计、操作、分析.</b>
+
+  可惜的是: 截止到目前为止的后端框架较多, lua生态内尚没有一款集成的通用后台解决方案可以较为便捷的.
+
+  作者在与业内一些开发者沟通后, 发现大多数Lua开发者的后台的解决方法如下:
+
+    1. 考虑前后端分离, 如: iview、vue-admin、React等等;
+
+    2. 开发者提供数据接口, 由司内后台开发部门专门对接进行开发;
+
+  开发模式上的优劣无需讨论, 对lua开发者技能领域、技能涉及面、经验等都是比较大的挑战.
+
+  而且开发与学习的成本较高、无法复用的功能、稳定性较差, 也看得出lua在后台这块开发确实是少有的一块短板.
+
+  cf框架提供了基于http的api开发模式, 目前来说已经逐渐趋于稳定. cf的优势:
+
+    1. 极简的开发方式.
+
+    2. 高效的开发速度.
+
+    3. 较少的维护成本.
+
+    4. 快速的定位问题.
+
+  那么, 能否在此基础之上为lua的使用者也提供快速后台开发模板呢？
+
+
+## 优势
+
+  admin库由layui + X-admin + lua-resty-template + cf httpd库提供底层支持.
+
+  admin库支持双语种支持, 用户在开发的时候建议使用locale的key作为相关名称,
+
+  admin基于RBAC进行权限管理, 提供了一套基于角色的菜单权限控制.
+
+  admin库为使用者的view内置了权限验证, render开发更加安全、简单.
+
+  admin库支持菜单栏与导航栏项目的增加与删除, 方便开发者进行相关功能的关联.
+
+  admin库最多支持三级菜单, 菜单的icon可以直接填写layui的unicode.
+
+  admin库提供了cdn支持, 用户可以轻松将一些静态文件发布到各类CDN平台.
+
+  admin库提供了很多配置参数, 如：设置默认语言、添加语言项、设置home首页、开启模板缓存等等.
+
+  其它..
+
+## 开始使用
+
+  请按照以下步奏初始化数据库:
+    1. 创建一个数据库(名字任意), 并且保持charset一致;
+    2. 打开lualib/db/database.sql文件, 复制里面的SQL语句在GUI工具中执行一次创建表;
+
+## admin API介绍
+
+#### 1. admin.init_db()
+
+  此方法将会初始化超级管理员用户与管理员用户组, 账户、密码都是:admin
+
+#### 2. admin.init_home(url)
+
+  此方法将设置dashboard的home页, home的地址就是url.
+
+#### 3. admin.init_page(app, db)
+
+  此方法将会构建admin库所用到的所有页面、数据接口.
+
+#### 4. admin.static(domain)
+
+  此方法可以用来设置静态文件域名前缀, 默认是:http::/localhost:8080/, 结尾一定要加上'/'.
+
+#### 5. admin.cached()
+
+  此方法用来确认是否开启全局模板缓存.
+
+#### 6. admin.cookie_timeout(Second)
+
+  此方法用来设置admin注入的Cookie超时时间, 可以认为这个时间就是用户登录时间. 单位为: sec.
+
+#### 7. admin.add_locale_item(lang, lang_locale_itemt)
+
+  ```lua
+  admin.add_locale_item('ZH-CN', {
+  	{'login.form.title', '这是登录页Title'},
+  	{'dashboard.header.logo', '仪表盘 Logo'},
+  })
+
+  admin.add_locale_item('EN-US', {
+  	{'login.form.title', 'This is Login Page Title'},
+  	{'dashboard.header.logo', 'dashboard Logo'},
+  })
+  ```
+
+  此方法用于增加/覆盖现有admin/locale内的语言key-value字典表. 通常用于多语言设置
+
+## view介绍
+
+#### ctx对象
+
+  会在被传入一个httpctx对象, 该对象内置了一些方法:
+
+  1. ctx:get_method, 用户获取客户端请求方法.
+
+  2. ctx:get_args, 获取客户端传参.
+
+  3. ctx:get_path 和 ctx:get_raw_path, 获取请求路径与获取原始请求路径(原始请求路径不会去掉'/admin?a=2&b=2'的参数)
+
+  4. ctx:get_headers, 获取请求头部. key-value表, value永远为string.
+
+#### db对象
+
+  db对象为DB.init初始化后的对象, 使用方法请参考[DB](https://github.com/CandyMi/core_framework/wiki/DB)
+
+#### 1. view.use(path, function(ctx, db) ...  end)
+
+  此方法类似httpd:use, 增加了页面权限验证. 没有权限的使用者将会被重定向到首页.
+
+  path为路由路径, function为路由回调, 开发者的相关逻辑代码都将在此函数内编写.
+
+  代码示例:
+
+  ```lua
+  local view = require "admin.view"
+  view.use('/test1', function (ctx, db)
+    return "this request method = " .. ctx:get_method()
+  end)
+  ```
+
+#### 2. view.api(path, function(ctx, db) ... end)
+
+  此方法类似httpd:api, 用户需要自行进行权限、逻辑验证.
+
+  path为路由路径, function为路由回调, 开发者的相关逻辑代码都将在此函数内编写.
+
+  代码示例:
+
+  ```lua
+  local json = require "json"
+  local view = require "admin.view"
+  view.api('/test2', function (ctx, db)
+    return json.encode({
+      code = 200, method = ctx:get_method()
+    })
+  end)
+  ```
+
+## 最后

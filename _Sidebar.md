@@ -18,6 +18,10 @@
 
 	* [cf API](https://github.com/CandyMi/core_framework/wiki/cf)
 
+* admin API Reference
+
+	* [admin API](https://github.com/CandyMi/core_framework/wiki/admin)
+
 * System API Reference
 
 	* [system API](https://github.com/CandyMi/core_framework/wiki/System)
