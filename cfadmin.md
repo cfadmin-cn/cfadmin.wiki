@@ -2,7 +2,7 @@
 
   如题! 使用者不想管其它, 就想1分钟内快速搭建cf后台! 我就看看它长什么样可以不?
 
-  可以, 当然可以! 按照如下搭建步奏6步走, 网速快的人30秒就能搞定! :)
+  可以, 当然可以! 按照如下搭建步奏7步走, 网速快的人30秒就能搞定! :)
 
 ## 快速搭建步奏
 
@@ -18,10 +18,24 @@
 
   ![导入SQL文件](images/sql-import.png)
 
-#### 4. docker run -tid  -p 8080:8080 -v {cf存放的绝对路径}/script:/app/script candymi/cfweb
+#### 4. 修改test_cfadmin.lua文件, 将DB的host、port、username、 password一一对应.
+
+```lua
+local db = DB:new({
+	host = '10.0.0.16',
+	port = 3306,
+	username = 'root',
+	password = '123456789',
+	charset = 'utf8',
+	database = 'cfadmin',
+	max = 100,
+})
+```
+
+#### 5. 将修改后的文件替换main.lua启动文件. 然后启动cf容器.
 
 ```bash
-[candy@MacBookPro:~/Documents/core_framework] $ docker run -ti -p 8080:8080 -v /Users/candy/Documents/core_framework/script:/app/script candymi/cfweb
+[candy@MacBookPro:~/Documents/core_framework] $ docker run -ti -p 8080:8080 -v /Users/candy/Documents/core_framework/script/test_cfadmin.lua:/app/script/main.lua candymi/cfweb
 
 [2019/05/23 16:16:15] - 172.17.0.1 - 172.17.0.1 - /admin - GET - 200 - req_time: 0.000994/Sec
 [2019/05/23 16:16:15] - 172.17.0.1 - 172.17.0.1 - /css/font.css - GET - 200 - req_time: 0.000350/Sec
@@ -44,11 +58,11 @@
 [2019/05/23 16:16:19] - 172.17.0.1 - 172.17.0.1 - /lib/layui/layui.js - GET - 200 - req_time: 0.000314/Sec
 ```
 
-#### 5. 打开localhost:8080/admin, 超级管理员账户、密码:admin.
+#### 6. 使用浏览器打开localhost:8080/admin, 超级管理员账户、密码:admin.
 
   ![登录](images/admin-login.png)
 
-#### 6. 开始体验lua的后台管理系统吧! :)
+#### 7. 开始体验lua的后台管理系统吧! :)
 
   ![体验](images/admin-dashboard.png)
 

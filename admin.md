@@ -224,7 +224,9 @@
 
   admin库是基于RBAC建立的用户角色权限管理, 分离了用户(实体)与菜单(menu)、权限(permissions)之间的管理.
 
-  admin库仅做了一层访问权限控制, 只要您的角色可以访问(菜单)页面. 则拥有该(菜单)页面的相关操作.
+  admin库对/api/admin/+的接口路由醉了一层header token验证, 如http request header无token字段则会返回401/403.
+
+  admin库对/admin/+的页面路由醉了一层cookie验证, 如cookie无效则会重定向到登录页面.
 
   现在假设我们有如下菜单列表:
 
