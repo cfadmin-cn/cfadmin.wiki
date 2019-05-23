@@ -4,7 +4,7 @@
 
   可以, 当然可以! 按照如下搭建步奏6步走, 网速快的人30秒就能搞定! :)
 
-## 搭建步奏
+## 快速搭建步奏
 
 #### 1. 下载cf到指定文件夹
 
@@ -14,11 +14,11 @@
 
 > docker run -tid -p 3306:3306 -e MYSQL_ROOT_PASSWORD=123456789 mysql:5.7
 
-#### 3. 使用MySQL GUI工具连接, 创建数据库 字符集都为 utf8, 数据库名称为:cfadmin. 导入admin/db/database.sql文件内容
+#### 3. 使用MySQL GUI工具创建数据库名称为:cfadmin, 字符集都为 utf8. 然后导入admin/db/database.sql文件内容
 
   ![导入SQL文件](images/sql-import.png)
 
-#### 4. docker run -tid  -p 8080:8080 -v {你的下载的cf存放的绝对路径}/script:/app/script candymi/cfweb
+#### 4. docker run -tid  -p 8080:8080 -v {cf存放的绝对路径}/script:/app/script candymi/cfweb
 
 ```bash
 [candy@MacBookPro:~/Documents/core_framework] $ docker run -ti -p 8080:8080 -v /Users/candy/Documents/core_framework/script:/app/script candymi/cfweb
