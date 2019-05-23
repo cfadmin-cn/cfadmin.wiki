@@ -51,3 +51,10 @@
 #### 6. 开始体验lua的后台管理系统吧! :)
 
   ![体验](images/admin-dashboard.png)
+
+
+## 我想更加深入了解admin怎么办？
+
+  1. 看源码.
+
+  2. 看[admin](https://github.com/CandyMi/core_framework/wiki/admin)文档.
