@@ -8,7 +8,7 @@
 
   2. nodejs实现http_parser;
 
-在cf框架未成形之初! 作者为了测试简单与方便, 自己用string库封装了基础的http server. 这可以在最初的提交代码找到. 
+在cf框架未成形之初! 作者为了测试简单与方便, 自己用string库封装了基础的http server. 这可以在最初的提交代码找到.
 
 当开发进展到底层代码封装完毕后, 所以就想到去[开发者交友网站](https://github.com)进行咨询了解.
 
@@ -93,9 +93,21 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 
   此方法返回值为nil;
 
+#### httpd:enable_cookie()
+
+  此方法将会开启use路由都cookie解析, 默认情况下未开启.
+
+  此方法返回值为nil;
+
+#### httpd:cookie_secure(secure)
+
+  此方法设置cookie密匙, 设置之前请先开启enable_cookie.(推荐设置一个复杂的值)
+
+  此方法返回值为nil;
+
 #### httpd:before(function)
 
-  before方法设置每个请求在被业务函数处理之前, 优先被function处理. 
+  before方法设置每个请求在被业务函数处理之前, 优先被function处理.
 
   此方法需要配合http库进行使用, http可以为此设计了专门的API来语义化中间件设计. 提升代码可读性.
 
@@ -171,6 +183,14 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 
   此方法返回值为nil
 
+#### httpd:static(folder, ttl)
+
+  此方法开启静态文件查找. (行为类似Nginx: 无法找到用户路由则寻找静态文件)
+
+  foldel为一个文件夹名称的字符串, ttl为静态文件超时时间(可选).
+
+  默认情况下未开启;
+
 #### httpd:listen(ip, port)
 
   listen方法用于告诉httpd对象监听指定端口; 第一个参数ip暂未被httpd使用, 默认监听所有网卡的ip地址与port端口号;
@@ -235,4 +255,3 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
   ```
 
   注意: body为```xml```或```json```类型时, 框架仅会判断类型做好标识, 为了不依赖相关库所以不会主动解析.
-

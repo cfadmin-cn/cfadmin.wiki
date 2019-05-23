@@ -255,4 +255,6 @@
 
   3. 如果使用admin库, 需要开启httpd的cookie解析功能并且推荐手动设置一下Cookie的secure值, 以防止Cookie被破解.
 
-  4. 其它待补充.
+  4. 请视情况设置admin.cached与httpd:static.
+
+  5. 其它待补充.
