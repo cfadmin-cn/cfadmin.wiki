@@ -244,7 +244,7 @@
 
   ![请求流程图](images/admin-request.png)
 
-  ![权限图](admin-roles-permissions.png)
+  ![权限图](images/admin-roles-permissions.png)
 
 
 ## 最后
