@@ -88,6 +88,8 @@
 
 		* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
 
+* [cf admin后台快速体验](https://github.com/CandyMi/core_framework/wiki/cfadmin)
+
 * [cf web初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
 
 * [cf web中间件开发指南](https://github.com/CandyMi/core_framework/wiki/Middleware)
