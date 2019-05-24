@@ -183,7 +183,7 @@
 
   ```lua
   -- main.lua
-  view.use('/admin/test', function ()
+  view.use('/admin/test', function (ctx, db)
     return view.template('view/tp.html'){
       title = '这是title!'
     }
