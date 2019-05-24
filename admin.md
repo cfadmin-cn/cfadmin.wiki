@@ -169,6 +169,58 @@
 
   此方法在页面路由中使用, 获取当前用户使用的语言
 
+#### 4. view.get_cdn()
+
+  此方法返回admin.static设置的值. 方便使用者配置静态文件前缀.
+
+#### 5. view.template(path){...}
+
+  template即lua-resty-template库的渲染方法.
+
+  path参数为一个html模板路径字符串, 如:"view/tp.html".
+
+  此方法返回一个函数, 函数的参数一个table作为渲染参数. 函数返回值为path渲染后的html内容.
+
+  ```lua
+  -- main.lua
+  view.use('/admin/test', function ()
+    return view.template('view/tp.html'){
+      title = '这是title!'
+    }
+  end)
+  ```
+
+  ```html
+  <!-- view/tp.html -->
+  <h1>{*title*}</h1>
+  ```
+
+  浏览器打开```http://localhost:8080/admin/test```, 即可查看渲染效果.
+
+  更多template模板语法, 请在[这里](https://github.com/bungle/lua-resty-template)查看.
+
+## utils介绍
+
+  utils内置一些比较常见的方法以供大家使用.
+
+#### utils导入方式
+
+  ```lua
+  local utils = require "admin.utils"
+  ```
+
+#### 1. utils.redirect(location, args)
+
+  此方法返回一个重定向的html页面, location为地址字符串(必填), args参数是一个参数数组表(可选).
+
+  由于cf框架都httpd实现未提供内置请求重定向方法, 所以为使用者提供一个页面路由请求重定向传参的途径.
+
+  假设location为"/admin", args为{{a, 1}, {b, 2}}. 实际重定向到地址为: /admin?a=1&b=2.
+
+#### 2. utils.error_404(location)
+
+  此方法返回一个404页面, 参数location为404页面跳转路径(不设置则跳转到cf框架首页).
+
 ## 如何使用cf搭建最简单的lua后台开发环境?
 
   作者为开发者提供了一份代码示例在```script/test_cfadmin.lua```, 使用者可参考此处进行搭建开发环境.
