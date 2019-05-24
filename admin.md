@@ -175,14 +175,32 @@
 
 #### 5. view.template(path){...}
 
-  template即lua-resty-template库的渲染方法.
+  template即lua-resty-template库的渲染方法. 效果等同于```template.compile```
 
   path参数为一个html模板路径字符串, 如:"view/tp.html".
 
   此方法返回一个函数, 函数的参数一个table作为渲染参数. 函数返回值为path渲染后的html内容.
 
+  您可以写成这样:
+
+  ```lua
+  local view = require "admin.view"
+  view.use('/admin/test', function (ctx, db)
+    return view.template([[<h1>{*title*}</h1>]]){
+      title = '这是title!'
+    }
+  end)
+  ```
+
+  但是, 这样每次修改模板需要重启cfadmin.
+
+  为了每次仅修改html模板时能即时生效, 作者推荐使用者将模板与渲染代码分离.
+
+  你可以写成这样:
+
   ```lua
   -- main.lua
+  local view = require "admin.view"
   view.use('/admin/test', function (ctx, db)
     return view.template('view/tp.html'){
       title = '这是title!'
@@ -196,6 +214,8 @@
   ```
 
   浏览器打开```http://localhost:8080/admin/test```, 即可查看渲染效果.
+
+  上述2种写法无任何差异, 唯一的区别仅仅是涉及上的区别
 
   更多template模板语法, 请在[这里](https://github.com/bungle/lua-resty-template)查看.
 
