@@ -177,7 +177,7 @@
 
   template即lua-resty-template库的渲染方法. 效果等同于```template.compile```
 
-  path参数为一个html模板路径字符串, 如:"view/tp.html".
+  path参数即可以作为html模板路径字符串, 如:"view/tp.html". 也可以作为模板字符串如法, 如:"<h1>{*title*}</h1>"
 
   此方法返回一个函数, 函数的参数一个table作为渲染参数. 函数返回值为path渲染后的html内容.
 
