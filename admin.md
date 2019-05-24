@@ -130,7 +130,7 @@
 
   path为路由路径, function为路由回调, 开发者的相关逻辑代码都将在此函数内编写.
 
-  内置页面路由权限验证. 没有权限的使用者将会被重定向到登录页面.
+  默认情况下, '/admin/'前缀开头的页面路由权限验证. 没有权限的使用者将会被重定向到登录页面.
 
   从这里开始, 我们统一称use路由为页面路由.
 
@@ -138,7 +138,7 @@
 
   ```lua
   local view = require "admin.view"
-  view.use('/test1', function (ctx, db)
+  view.use('/admin/test', function (ctx, db)
     return "this request method = " .. ctx:get_method()
   end)
   ```
@@ -158,7 +158,7 @@
   ```lua
   local json = require "json"
   local view = require "admin.view"
-  view.api('/test2', function (ctx, db)
+  view.api('/api/admin/test', function (ctx, db)
     return json.encode({
       code = 200, method = ctx:get_method()
     })
