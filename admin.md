@@ -175,7 +175,7 @@
 
 #### 5. view.template(path){...}
 
-  template即lua-resty-template库的渲染方法. 效果等同于```template.compile```
+  template即lua-resty-template库的渲染方法. 效果等同于```template.compile```.
 
   path参数即可以作为html模板路径字符串, 如:```"view/tp.html"```. 也可以作为模板字符串如法, 如:```"<h1>{{title}}</h1>"```
 
@@ -192,11 +192,9 @@
   end)
   ```
 
-  但是, 这样每次修改模板需要重启cfadmin.
+  但是, 这样每次修改模板需要重启cfadmin. 为了每次仅修改html模板时能即时生效, 作者推荐使用者将模板与渲染代码分离.
 
-  为了每次仅修改html模板时能即时生效, 作者推荐使用者将模板与渲染代码分离.
-
-  你可以写成这样:
+  例如, 您可以写成这样:
 
   ```lua
   -- main.lua
@@ -213,9 +211,9 @@
   <h1>{*title*}</h1>
   ```
 
-  浏览器打开```http://localhost:8080/admin/test```, 即可查看渲染效果.
+  上述2种写法无任何差异, 唯一的区别仅仅是模块化设计的区别
 
-  上述2种写法无任何差异, 唯一的区别仅仅是涉及上的区别
+  浏览器打开```http://localhost:8080/admin/test```, 即可查看渲染效果.
 
   更多template模板语法, 请在[这里](https://github.com/bungle/lua-resty-template)查看.
 
