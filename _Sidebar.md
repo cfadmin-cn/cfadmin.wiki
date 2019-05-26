@@ -40,7 +40,7 @@
 
 * Websocket API Reference
 
-	* [Websocket API](https://github.com/CandyMi/core_framework/wiki/ws.md)
+	* [Websocket API](https://github.com/CandyMi/core_framework/wiki/ws)
 
 * DEF API Reference
 
