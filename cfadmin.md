@@ -35,7 +35,7 @@ local db = DB:new({
 #### 5. 将修改后的文件替换main.lua启动文件. 然后启动cf容器.
 
 ```bash
-[candy@MacBookPro:~/Documents/core_framework] $ docker run -ti -p 8080:8080 -v /Users/candy/Documents/core_framework/script/test_cfadmin.lua:/app/script/main.lua candymi/cfweb
+[candy@MacBookPro:~/Documents/core_framework] $ docker run -ti -p 8080:8080 candymi/cfweb
 
 [2019/05/23 16:16:15] - 172.17.0.1 - 172.17.0.1 - /admin - GET - 200 - req_time: 0.000994/Sec
 [2019/05/23 16:16:15] - 172.17.0.1 - 172.17.0.1 - /css/font.css - GET - 200 - req_time: 0.000350/Sec
@@ -69,6 +69,6 @@ local db = DB:new({
 
 ## 我想更加深入了解admin怎么办？
 
-  1. 看源码.
+  1. 看源码, 了解更多页面编写细节.
 
-  2. 看[admin](https://github.com/CandyMi/core_framework/wiki/admin)文档.
+  2. 看[admin](https://github.com/CandyMi/core_framework/wiki/admin)文档, 一步一步进行二次开发.
