@@ -14,7 +14,7 @@
 
 > docker run -tid -p 3306:3306 -e MYSQL_ROOT_PASSWORD=123456789 mysql:5.7
 
-#### 3. 使用MySQL GUI工具创建数据库名称为:cfadmin, 字符集都为 utf8. 然后导入admin/db/database.sql文件内容
+#### 3. 使用MySQL GUI工具创建数据库名称为:cfadmin, 字符集都为 utf8. 然后导入lualib/admin/db/database.sql文件内容
 
   ![导入SQL文件](images/sql-import.png)
 
