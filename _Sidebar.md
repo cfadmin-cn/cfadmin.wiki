@@ -38,6 +38,10 @@
 
 	* [http API](https://github.com/CandyMi/core_framework/wiki/http)
 
+* Websocket API Reference
+
+	* [Websocket API](https://github.com/CandyMi/core_framework/wiki/ws.md)
+
 * DEF API Reference
 
 	* [xml API](https://github.com/CandyMi/core_framework/wiki/xml)
