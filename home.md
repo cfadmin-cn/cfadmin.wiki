@@ -40,7 +40,7 @@
 
   * http request body自动判断、支持多file上传、multi-part/form-data多参数上传;
 
-  * 实现了[Websocket](https://github.com/CandyMi/core_framework/wiki/Websocket)协议支持([RFC6455](https://tools.ietf.org/html/rfc6455)), 内置在[httpd](https://github.com/CandyMi/core_framework/wiki/httpd)库内部;
+  * 实现了[Websocket](https://github.com/CandyMi/core_framework/wiki/ws)协议支持([RFC6455](https://tools.ietf.org/html/rfc6455)), 内置在[httpd](https://github.com/CandyMi/core_framework/wiki/httpd)库内部;
 
   * 实现了超简单的[httpc](https://github.com/CandyMi/core_framework/wiki/httpc)库, 非常方便请求第三方接口进行数据交互(支持自定义header);
 

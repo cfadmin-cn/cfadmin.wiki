@@ -1,6 +1,6 @@
 ## Websocket使用指南
 
-  cf提供了websocket client与server库, 具体API使用请参考[Websocket API](https://github.com/CandyMi/core_framework/wiki/ws.md)
+  cf提供了websocket client与server库, 具体API使用请参考[Websocket API](https://github.com/CandyMi/core_framework/wiki/ws)
 
 ## server handle使用示例
 
