@@ -35,7 +35,7 @@ local db = DB:new({
 #### 5. 进入刚刚下载的cf项目目录, 按照实际情况修改main.lua启动文件. 最后使用如下命令启动cf容器.
 
 ```bash
-[candy@MacBookPro:~/Documents/core_framework] $ docker run -ti -p 8080:8080 -v `pwd`/script/main.lua:/app/script/main.lua candymi/cfweb
+[candy@MacBookPro:~/Documents/core_framework] $ docker run -ti -p 8080:8080 -v `pwd`/script/:/app/script/ candymi/cfweb
 
 [2019/05/23 16:16:15] - 172.17.0.1 - 172.17.0.1 - /admin - GET - 200 - req_time: 0.000994/Sec
 [2019/05/23 16:16:15] - 172.17.0.1 - 172.17.0.1 - /css/font.css - GET - 200 - req_time: 0.000350/Sec
