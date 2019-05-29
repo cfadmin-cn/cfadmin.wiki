@@ -8,7 +8,7 @@
 
 * [cf如何运行?](https://github.com/CandyMi/core_framework/wiki/RUN)
 
-* [cf什么的"3rd"目录?](https://github.com/CandyMi/core_framework/wiki/3rd)
+* [cf的"3rd"目录?](https://github.com/CandyMi/core_framework/wiki/3rd)
 
 #### 使用手册
 
