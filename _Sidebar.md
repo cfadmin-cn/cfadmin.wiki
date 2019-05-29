@@ -8,6 +8,8 @@
 
 * [cf如何运行?](https://github.com/CandyMi/core_framework/wiki/RUN)
 
+* [cf什么的"3rd"目录?](https://github.com/CandyMi/core_framework/wiki/3rd)
+
 #### 使用手册
 
 * class API Reference
@@ -92,13 +94,13 @@
 
 		* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
 
-* [cf admin后台快速体验](https://github.com/CandyMi/core_framework/wiki/cfadmin)
-
 * [cf web初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
 
 * [cf web中间件开发指南](https://github.com/CandyMi/core_framework/wiki/Middleware)
 
 * [cf Websocket应用指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
+
+* [cf admin后台快速体验](https://github.com/CandyMi/core_framework/wiki/cfadmin)
 
 #### 其他
 
