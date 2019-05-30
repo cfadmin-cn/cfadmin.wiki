@@ -30,9 +30,35 @@
 
 		2. make rebuild
 
+	Linux:
+
+	如遇找不到动态库, 请将下列命令加入到/etc/profile结尾处.
+
+		# 增加/usr/local/include头文件查找目录
+		C_INCLUDE_PATH=/usr/local/include:$C_INCLUDE_PATH
+		# 增加/usr/local/lib头文件查找目录
+		LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+
+	运行source /etc/profile命令, 如无错误则可以继续编译了.
+
+	FreeBSD:
+
+	如遇找不到动态库, 请将下列命令加入到/etc/profile结尾处.
+
+		# 增加/usr/local/include头文件查找目录
+		export C_INCLUDE_PATH="/usr/local/include"
+		# 增加/usr/local/lib头文件查找目录
+		export LIBRARY_PATH="/usr/local/lib"
+
+	运行source /etc/profile命令, 如无错误则可以继续编译了.
+
 >	cf使用```make clean```清除编译后生成的.o与.so文件.
 
->	温馨提示: 如果您在安装cf时的用户不是root, 请再命令之前加上```sudo```.
+>	温馨提示:
+
+	1. 如果您在安装cf时的用户不是root, 请再命令之前加上```sudo```.
+
+	2. 编译```lua```必须不管使用```make linux```还是```make freebsd```, 请再最后加上"MYCFLAGS=-fPIC".
 
 ### 四. 遇到的问题
 
