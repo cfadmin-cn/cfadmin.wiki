@@ -24,20 +24,22 @@
 
 ### 三. 开始安装
 
->	cf使用以下命令进行安装:
+#### cf使用以下命令进行安装:
 
 		1. make build
 
 		2. make rebuild
 
-	Linux:
+#### Linux
 
 	如遇找不到动态库, 请将下列命令加入到/etc/profile结尾处.
 
-		# 增加/usr/local/include头文件查找目录
-		C_INCLUDE_PATH=/usr/local/include:$C_INCLUDE_PATH
-		# 增加/usr/local/lib头文件查找目录
-		LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+	```bash
+	# 增加/usr/local/include头文件查找目录
+	C_INCLUDE_PATH=/usr/local/include:$C_INCLUDE_PATH
+	# 增加/usr/local/lib头文件查找目录
+	LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+	```
 
 	运行source /etc/profile命令, 如无错误则可以继续编译了.
 
@@ -45,10 +47,12 @@
 
 	如遇找不到动态库, 请将下列命令加入到/etc/profile结尾处.
 
-		# 增加/usr/local/include头文件查找目录
-		export C_INCLUDE_PATH="/usr/local/include"
-		# 增加/usr/local/lib头文件查找目录
-		export LIBRARY_PATH="/usr/local/lib"
+	```bash
+	# 增加/usr/local/include头文件查找目录
+	export C_INCLUDE_PATH="/usr/local/include"
+	# 增加/usr/local/lib头文件查找目录
+	export LIBRARY_PATH="/usr/local/lib"
+	```
 
 	运行source /etc/profile命令, 如无错误则可以继续编译了.
 
