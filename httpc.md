@@ -97,6 +97,102 @@
   当code为nil时, body为出错信息; 当code为number时请自行判断; (不支持302与301)
 
 
+## httpc class 对象
+
+  httpc class为0.3版本新增请求方法, 在特定场景能提高大约50%~80%的性能:
+
+    * 多次对同域名、同端口、同协议的不同接口进行请求.
+
+    * 对多个无相互依赖的接口进行请求;
+
+  同样, 他们的返回值也是根据接口请求顺序返回为一个数组的.
+
+  httpc class与httpc的区别在于, httpc由框架管理socket, httpc class 需要手动管理(显示关闭).
+
+  http class需要创建一个名为httpc.class的对象, 然后使用者根据以下API对其进行使用.
+
+#### httpc:new(opt)
+
+  http class 创建方法, opt是一个table类型参数. 为其传递一个timeout值可设置接口最大请求时间.
+
+#### httpc:get(...)
+
+  同httpc.get, 其差别是不会主动关闭socket套接字.
+
+#### httpc:post(...)
+
+  同httpc.post, 其差别是不会主动关闭socket套接字.
+
+#### httpc:json(...)
+
+  同httpc.json, 其差别是不会主动关闭socket套接字.
+
+#### httpc:file(...)
+
+  同httpc.file, 其差别是不会主动关闭socket套接字.
+
+#### httpc:close()
+
+  所有httpc class 创建后必须在请求完成/出错之后使用此方法关闭连接.
+
+#### httpc class使用示例
+
+  更多完善的示例, 请参考```script/test_httpc.lua```
+
+```lua
+local cf = require "cf"
+local httpc = require "httpc"
+local http = require "httpc.class"
+local json = require "json"
+local system = require "system"
+local now = system.now
+
+require "utils"
+
+cf.timeout(3, function ()
+  cf.fork(function ( ... )
+    local hc = http:new {}
+    local t1 = now()
+    print("开始时间:", t1)
+    local ok, response = hc:multi_request {
+      {
+        domain = "http://localhost:8080/api",
+        method = "get",
+        headers = {{"Auth", "admin"}},
+        args = {{'page', 1}, {'limit', 10}}
+      },
+      {
+        domain = "http://localhost:8080/api",
+        method = "post",
+        headers = {{"Auth", "admin"}},
+        body = {{'page', 1}, {'limit', 10}}
+      },
+      {
+        domain = "http://localhost:8080/api",
+        method = "json",
+        headers = {{"Auth", "admin"}},
+        json = json.encode({page=1, limit=10})
+      },
+      {
+        domain = "http://localhost:8080/api",
+        method = "file",
+        headers = {{"Auth", "admin"}},
+        files = {
+          {name='1', filename='1.jpg', file='1', type='abc'},
+          {name='2', filename='2.jpg', file='2', type='abc'},
+        }
+      }
+    }
+    local t2 = now()
+    print("结束时间:", t1, "总耗时:", t2 - t1)
+
+    require('logging'):new():DEBUG(response, "回应数量: " .. #response)
+    hc:close()
+  end)
+end)
+
+```  
+
 ## 最后
 
   需要注意的事:
@@ -106,6 +202,3 @@
   	2. 不支持重定向自行跳转, 需要使用者自行解决与判断;
 
   	3. 暂时不支持除以上API外的其它请求方法;
-
-
-
