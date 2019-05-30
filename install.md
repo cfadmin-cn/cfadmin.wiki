@@ -34,7 +34,7 @@
 
 #### Linux
 
-如遇找不到动态库, 请将下列命令加入到~/.bash_profile与/etc/profile结尾处.
+如遇找不到动态库, 请将下列命令加入到~/.bash_profile或/etc/profile结尾处.
 
 ```bash
 # 增加/usr/local/include头文件查找目录
@@ -43,20 +43,31 @@ export C_INCLUDE_PATH=/usr/local/include:$C_INCLUDE_PATH
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 ```
 
-运行source /etc/profile命令, 如无错误则可以继续编译了.
+重新连接ssh之后再次尝试编译, 如无错误则可以继续编译了.
 
 #### FreeBSD:
 
-如遇找不到动态库, 请将下列命令加入到~/.bash_profile与/etc/profile结尾处.
+如遇找不到动态库, 请将下列命令加入到/etc/csh.cshrc或/etc/profile结尾处.
 
 ```bash
+## 如果您在BSD下使用bash, 请使用下列命令.
+
 # 增加/usr/local/include头文件查找目录
 export C_INCLUDE_PATH="/usr/local/include"
 # 增加/usr/local/lib头文件查找目录
 export LIBRARY_PATH="/usr/local/lib"
 ```
 
-运行source /etc/profile命令, 如无错误则可以继续编译了.
+```bash
+## 如果您在BSD下使用csh/zsh, 请使用下列命令.
+
+# 增加/usr/local/include头文件查找目录
+setenv C_INCLUDE_PATH "/usr/local/include"
+# 增加/usr/local/lib头文件查找目录
+setenv LIBRARY_PATH "/usr/local/lib"
+```
+
+重新连接ssh之后再次尝试编译, 如无错误则可以继续编译了.
 
 ### 四、温馨提示:
 
