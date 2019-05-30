@@ -38,7 +38,9 @@
 
   * 基于目前业界最快的[picohttp](https://github.com/h2o/picohttpparser)解析器, 手动开启-msse4后速度更快;
 
-  * http request body自动判断、支持多file上传、multi-part/form-data多参数上传;
+  * httpd request body自动判断、支持多file上传、multi-part/form-data多参数上传;
+
+  * httpc request 支持多个请求并发执行, 同域名、端口链接复用减少http每次请求带来的连接消耗以此提升性能;
 
   * 实现了[Websocket](https://github.com/CandyMi/core_framework/wiki/ws)协议支持([RFC6455](https://tools.ietf.org/html/rfc6455)), 内置在[httpd](https://github.com/CandyMi/core_framework/wiki/httpd)库内部;
 
