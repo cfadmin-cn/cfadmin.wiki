@@ -135,6 +135,31 @@
 
   所有httpc class 创建后必须在请求完成/出错之后使用此方法关闭连接.
 
+#### httpc:multi_request(opts)
+
+  multi_request 为一次并发多个请求提供了可能, 在多个不相关的接口中快速获得数据. 以减少网络延迟带来的并发问题.
+
+  opts是一个请求数组, 每个item代表一个请求链接.
+
+  opt.domain 为用户请求domain;
+
+  opt.method 为用户指定请求方法, 目前仅支持httpc上述四种:["get", "post", "json", "file"];
+
+  opt.headers 为用户请求头部;
+
+  opt.args 为用户请求参数(get特有);
+
+  opt.body 为用户请求体(post特有);
+
+  opt.json 为用户请求体(json特有);
+
+  opt.file 为用户请求体(file特有);
+
+  此方法为使用者参数类型与上述的请求方法相同.
+
+  httpc 0.3版本也有此方法. 调用方式为httpc.multi_request(opt), 参数的类型一样.
+
+
 #### httpc class使用示例
 
   更多完善的示例, 请参考```script/test_httpc.lua```
@@ -154,6 +179,13 @@ cf.timeout(3, function ()
     local hc = http:new {}
     local t1 = now()
     print("开始时间:", t1)
+
+    local code, data = hc:get("localhost:8080/api?a=1&b=2")
+    print(code, data)
+
+    local code, data = hc:get("localhost:8080/api?a=3&b=4")
+    print(code, data)
+
     local ok, response = hc:multi_request {
       {
         domain = "http://localhost:8080/api",
