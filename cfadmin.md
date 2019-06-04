@@ -20,7 +20,7 @@
 
 > ```docker-compose -f docker-compose-with-cfadmin.yaml up```
 
-#### 5. 最后, 打开http://localhost:8080/admin, 如无特殊情况将会显示登录页面.
+#### 5. 打开http://localhost:8080/admin, 如无特殊情况将会显示登录页面.(账号/密码:admin)
 
   ![登录](images/admin-login.png)
 
