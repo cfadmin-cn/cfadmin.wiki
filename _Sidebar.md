@@ -10,6 +10,8 @@
 
 * [cf的"3rd"目录?](https://github.com/CandyMi/core_framework/wiki/3rd)
 
+* [cf的基准测试在哪?](https://github.com/CandyMi/core_framework/wiki/benchmark)
+
 #### 使用手册
 
 * class API Reference
@@ -80,17 +82,17 @@
 
 #### 快速入门与最佳实践
 
-* 容器部署
+* cf 容器部署
 
 	* [cf 在Docker的应用](https://github.com/CandyMi/core_framework/wiki/Docker)
 
 	* 负载均衡
 
-		* [Nginx 负载均衡](https://github.com/CandyMi/core_framework/wiki/nginx)
+		* [使用Nginx进行负载均衡](https://github.com/CandyMi/core_framework/wiki/nginx)
 
-		* [Traefik 负载均衡](https://github.com/CandyMi/core_framework/wiki/traefik)
+		* [使用Traefik进行负载均衡](https://github.com/CandyMi/core_framework/wiki/traefik)
 
-	* 集群
+	* 搭建集群
 
 		* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
 
