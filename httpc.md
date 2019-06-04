@@ -1,20 +1,24 @@
 ## httpc库
 
-  httpc库为内部cf内部实现的一种http client, 底层基于cf内部的TCP connect与SSL connect实现.
+  httpc库基于cf框架都内部实现的socket编写的http client库.
 
-  httpc库支持http与https请求, 根据传参自动判断是否需要进行安全TCP握手连接;
+## httpc 特性
 
-  httpc库支持ipv4/ipv6的ip或domain进行请求, 手写ipv6需要将ipv6地址语法加入到[]内部, 如: ```http://[::1]:80```;
+  * 支持设置httpc连接、请求超时设置、头部;
 
-  httpc库支持多种Method进行http client请求;
+  * 支持http与https请求, 根据传参自动判断是否需要进行安全TCP连接;
 
-  httpc库无需初始化即可使用, 支持设置httpc连接或请求超时设置;
+  * 支持ipv4/ipv6协议, 手写ipv6需要将ipv6地址语法加入到[]内部, 如: ```http://[::1]:80```;
+
+  * 内置GET、POST、JSON、FILE几种请求模式, 优化代码编写效率与代码可读性;
+
+  * 支持多种请求模式: 无需初始化的一次性请求、socket复用的长连接请求、多接口并发请求;
 
 ---
 
 #### httpc的全局TIMEOUT时间
 
-  全局超时时间为__TIMEOUT__, 默认为15秒(全局设置无法修改, 可根据每个httpc请求修改超时时间).
+  全局超时时间为__TIMEOUT__(默认为15秒).
 
 #### httpc.get(domain, HEADER, ARGS, TIMEOUT)
 
@@ -162,7 +166,7 @@
 
 #### httpc class使用示例
 
-  更多完善的示例, 请参考```script/test_httpc.lua```
+  更多完善的示例, 请参考项目内的文件:```script/test_httpc.lua```
 
 ```lua
 local cf = require "cf"
@@ -186,7 +190,8 @@ cf.timeout(3, function ()
     local code, data = hc:get("localhost:8080/api?a=3&b=4")
     print(code, data)
 
-    local ok, response = hc:multi_request {
+    local ok, response = httpc.multi_request {
+    -- local ok, response = hc:multi_request {
       {
         domain = "http://localhost:8080/api",
         method = "get",

@@ -10,9 +10,11 @@
 
 > git clone https://github.com/CandyMi/core_framework
 
-#### 2. 安装Docker-compose
+#### 2. 安装docker与Docker-compose
 
-> 点击[这里](https://github.com/docker/compose/releases)打开下载页面, 根据里面的系统版本安装指定版本.
+> 1. 使用包管理工具安装docker-ce， 如: apt、 yum、pacman等等.
+
+> 2. 点击[这里](https://github.com/docker/compose/releases)打开docker-compose下载页面, 根据系统选择安装版本.
 
 #### 3. 使用```docker-compose```命令一键启动cfadmin后台, 如果提示权限不足请使用```sudo```.
 

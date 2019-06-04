@@ -191,9 +191,11 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 
   默认情况下未开启;
 
-#### httpd:listen(ip, port)
+#### httpd:listen(ip, port, backlog)
 
   listen方法用于告诉httpd对象监听指定端口; 第一个参数ip暂未被httpd使用, 默认监听所有网卡的ip地址与port端口号;
+
+  设置backlog(0.3版本)支持, 合理的设置能减少连接被重置的情况(默认值为128).
 
   此方法需要在run方法之前被调用.
 
@@ -226,7 +228,7 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
   app:run()
   ```
 
-## httpd 请求日志格式:
+## httpd 日志格式:
 
   ```log
   [年/月/日 时:分:秒] - [ip] - [x-real-ip] - [path] - [method] - [http code] - [request handle timeline]
