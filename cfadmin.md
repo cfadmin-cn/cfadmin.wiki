@@ -20,11 +20,11 @@
 
 > ```docker-compose -f docker-compose-with-cfadmin.yaml up```
 
-#### 5. 打开http://localhost:8080/admin, 如无特殊情况将会显示登录页面.(账号/密码:admin)
+#### 4. 打开http://localhost:8080/admin, 如无特殊情况将会显示登录页面.(账号/密码:admin)
 
   ![登录](images/admin-login.png)
 
-#### 6. 开始体验lua的后台管理系统吧! :)
+#### 5. 开始体验lua的后台管理系统吧! :)
 
   ![体验](images/admin-dashboard.png)
 
