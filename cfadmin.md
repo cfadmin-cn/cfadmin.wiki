@@ -6,11 +6,13 @@
 
 ## 快速搭建步奏
 
-#### 1. 下载cf到指定文件夹
+#### 1. 下载cf到指定文件夹并且进入core_framework/docker目录
 
 > git clone https://github.com/CandyMi/core_framework
 
-#### 2. 进去core_framework/docker目录.
+#### 2. 安装Docker-compose
+
+> 点击[这里](https://github.com/docker/compose/releases)打开下载页面, 根据里面的系统版本安装指定版本.
 
 #### 3. 使用```docker-compose```命令一键启动cfadmin后台, 如果提示权限不足请使用```sudo```.
 
@@ -48,13 +50,15 @@
 
   再次使用```docker-compose -f docker-compose-with-cfadmin.yaml up```就会重新建立干净的cfadmin.
 
-#### Q4. 内部日期时间有问题怎么办?
+#### Q4. cf容器内部日期时间有问题怎么办?
 
   查看```docker-compose-with-cfadmin.yaml```文件, 文件注释有教您如何替换localtime来解决时区问题.
 
-#### Q5. 为什么有时候启动的时候cf一直无法连接MySQL?
+#### Q5. 我想暂时停止测试中的cfadmin, 待我下次有空启动再继续使用?
 
-  这个问题cf作者测试docker-compose编排的时候在aws的ec2上遇到过的bug! 暂未找到原因.
+  当cfweb容器第一次启动完成后, 请使用```docker-compose -f docker-compose-with-cfadmin.yaml down```来停止运行中的编排容器.
+
+  下次需要再使用的时候, 请直接使用```docker-compose -f docker-compose-with-cfadmin.yaml start```命令来启动并且继续使用.
 
 ## 我想更加深入了解admin怎么办？
 
