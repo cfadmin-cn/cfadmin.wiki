@@ -34,7 +34,7 @@
 
   那么, 能否在此基础之上为lua的使用者也提供快速后台开发模板呢？
 
-## 优势
+## admin库的优势
 
   admin库由layui + X-admin + lua-resty-template + cf httpd库提供底层支持.
 
@@ -54,7 +54,7 @@
 
   其它..
 
-## 开始使用
+## 开始使用admin库之前
 
   请按照以下步奏初始化数据库:
     1. 创建一个数据库(名字任意), 并且保持charset一致;
@@ -105,6 +105,10 @@
   ```
 
   此方法用于增加/覆盖现有admin/locale内的语言key-value字典表. 通常用于多语言设置
+
+#### 9. admin.display_lang(boolean)
+
+  此方法用来设置dashboard页面的语言切换标签是否显示(默认为显示: true or flase).
 
 ## view介绍
 
@@ -319,11 +323,11 @@
 
   1. 新建菜单、导航项成功之后手动刷新当前页面即可生效.
 
-  2. 修改用户信息会导致该用户重新登录.
+  2. 修改用户信息与密码会导致该用户重新登录.
 
   3. 如果使用admin库, 需要开启httpd的cookie解析功能并且推荐手动设置一下Cookie的secure值, 以防止Cookie被破解.
 
-  4. 请视情况设置admin.cached与httpd:static.
+  4. 请根据当前的环境合理的设置admin.cached与httpd:static.
 
   5. 如果在使用期间遇到读取静态文件缓慢, 请考虑分离静态文件(使用nginx做静态文件服务器或上传到CDN).
 
