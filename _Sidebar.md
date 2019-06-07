@@ -1,4 +1,4 @@
-#### 介绍
+#### cf 介绍
 
 * [cf是什么?](https://github.com/CandyMi/core_framework/wiki/home)
 
@@ -12,7 +12,31 @@
 
 * [cf的基准测试在哪?](https://github.com/CandyMi/core_framework/wiki/benchmark)
 
-#### 使用手册
+#### cf 快速入门与最佳实践
+
+* [cf web初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
+
+* [cf web中间件开发指南](https://github.com/CandyMi/core_framework/wiki/Middleware)
+
+* [cf Websocket应用指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
+
+* [cf admin后台快速体验](https://github.com/CandyMi/core_framework/wiki/cfadmin)
+
+* cf 容器部署
+
+	* [cf 在Docker的应用](https://github.com/CandyMi/core_framework/wiki/Docker)
+
+	* 负载均衡
+
+		* [使用Nginx进行负载均衡](https://github.com/CandyMi/core_framework/wiki/nginx)
+
+		* [使用Traefik进行负载均衡](https://github.com/CandyMi/core_framework/wiki/traefik)
+
+	* 搭建集群
+
+		* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
+
+#### cf API 使用手册
 
 * class API Reference
 
@@ -79,30 +103,6 @@
 * Logging API Reference
 
 	* [Logging API](https://github.com/CandyMi/core_framework/wiki/logging)
-
-#### 快速入门与最佳实践
-
-* cf 容器部署
-
-	* [cf 在Docker的应用](https://github.com/CandyMi/core_framework/wiki/Docker)
-
-	* 负载均衡
-
-		* [使用Nginx进行负载均衡](https://github.com/CandyMi/core_framework/wiki/nginx)
-
-		* [使用Traefik进行负载均衡](https://github.com/CandyMi/core_framework/wiki/traefik)
-
-	* 搭建集群
-
-		* [cf k8s中的应用示例](https://github.com/CandyMi/core_framework/wiki/k8s)
-
-* [cf web初始化与使用](https://github.com/CandyMi/core_framework/wiki/QuickStart)
-
-* [cf web中间件开发指南](https://github.com/CandyMi/core_framework/wiki/Middleware)
-
-* [cf Websocket应用指南](https://github.com/CandyMi/core_framework/wiki/Websocket)
-
-* [cf admin后台快速体验](https://github.com/CandyMi/core_framework/wiki/cfadmin)
 
 #### 其他
 
