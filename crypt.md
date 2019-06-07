@@ -1,23 +1,24 @@
 ## crypt库
 
-crypt库fork来自[此处](https://github.com/cloudwu/skynet/tree/master/lualib-src). cf仅对其文件进行合并方便编译.
+crypt库fork来自[此处](https://github.com/cloudwu/skynet/tree/master/lualib-src).
 
-## 原fork库支持算法
+## 原fork的crypt库支持算法如下:
 
-  支持的相关算法如下:
+#### 1. hexencode 与 hexdecode;
 
-```lua
-"hashkey", "randomkey",
-"desencode", "desdecode",
-"hexencode", "hexdecode",
-"hmac64", "hmac64_md5",
-"dhexchange", "dhsecret",
-"base64encode", "base64decode",
-"sha1", "hmac_sha1",
-"hmac_hash", "xor_str",
-```
+#### 2. desencode 与 desdecode;
 
-## 新增算法.
+#### 3. base64encode 与 base64decode;
+
+#### 4. dhexchange 与 dhsecret;
+
+#### 5. hmac_hash、 hmac64 、 hmac64_md5 、xor_str;
+
+#### 6. sha1 与 hmac_sha1;
+
+#### 7. randomkey 与 hashkey;
+
+## cf 0.3新增算法:
 
 #### 1. crc32(string)
 
