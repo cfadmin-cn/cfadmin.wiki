@@ -1,86 +1,95 @@
 ## MQ库
 
-  MQ库是CF框架针对httpd的Websocket路由实现的一种订阅发布库.
+  MQ是利用Redis/mqtt/stomp协议的subscribe与publish模拟的一种订阅/发布的消息队列.
 
-  众所周知: 客户端在使用Websocket协议与服务端进行通信的情况下, 服务端需要主动推送必须处于一种'定时器/订阅'的状态才能主动触发推送消息到客户端.
+## 使用方式
 
-  MQ借用Redis/MQTT的subscribe与publish实现此种功能.
+  在MQ库中有三种对象可供使用者自行导入. 具体的导入方法为:
 
+  1. 导入redis协议的消息队列```local mq = require "MQ.redis"```
 
-#### MQ:new(opt)
+  2. 导入mqtt协议的消息队列```local mq = require "MQ.mqtt"```
 
-  ```opt.host```MQ Broker的主机名或IP地址.
+  3. 导入stomp协议的消息队列```local mq = require "MQ.stomp"```
 
-  ```opt.port```MQ Broker的主机端口号.
+## API介绍
 
-  ```opt.type```MQ Broker的类型(redis/mqtt).
+  凡是导入了上述库之后, 即可传入指定参数进行初始化.
 
-  ```opt.auth```MQ Broker(redis类型专有)用于redis broken验证.
+#### 1. mq:new(opt)
 
-  ```opt.username/password```MQ Broker(mqtt类型专有)用于username/password验证.
+  opt是一个table类型的参数, 接受如下传参:
 
-  此方法返回一个MQ实例.
+  * auth/db - 字符串类型, 仅在redis协议下用作登录认证(没有可以不填写).
 
+  * username/password - 字符串类型, 仅在stomp/mqtt协议下用作登录认证(没有可以不填写).
 
-#### MQ:on(pattern, function handle(msg) end)
+  * vhost - 仅在使用某些特定消息队列server的时候填写(例如:rabbit).
 
-  ```pattern```string类型, 用来指定订阅的位置;
+  * keepalive - 仅在使用mqtt的时候用来出发客户端主动发出心跳包的时间.
 
-  ```handle```function类型, 订阅消息到回调处理函数;
+  初始化后不会立刻建立与server连接, 需要与```emit```与```on```一同使用的时候才会实时建立.
 
-  ```msg``` table类型, 消息根据不同类型broker各有差异;
+#### 2. mq:on(pattern, func)
 
-  这里根据```script/ws.lua```文件精简之后给出一段代码示例:
-  ```lua
-	local MQ = require "MQ"
-	local class = require "class"
+  订阅消息
 
-	local websocket = class("websocket")
+  pattern - 一个字符串类型的匹配模式. 不同协议mq的实现写法也不一样, 具体写法请参照消息队列的订阅方法.
 
-	function websocket:ctor(opt)
-	    self.ws = opt.ws             -- websocket对象
-	    self.mq = MQ:new({host = 'localhost', port = 6379, type = 'redis'})
-	end
+  func - 订阅回调函数. 当订阅了指定的pattern后, 接手到消息将会触发此回调. 当与server断开后将返回一个nil或者字符串类型的错误.
 
-	function websocket:on_open()
-	    self.mq:on('/test/*', function (msg) -- 消息队列
-	        if not msg then
-	            self.ws:send('{"code":500,"message":"无法连接到mq broker(redis)"}')
-	            return self.ws:close()
-	        end
-	        self.ws:send('{"code":200}')
-	    end)
-	end
-  ```
+  可以同时订阅多个pattern, 并为其注册回调处理函数. 但是不可重复注册相同的pattern.
 
-  此方法返回true表示订阅成功, 但情况下可忽略. msg为nil的情况下说明mq broker已经断开连接.
+#### 3. mq:emit(pattern, data)
 
-#### MQ:emit(pattern, data)
+  发布消息
 
-  ```pattern```string类型, 用来指定data所需要发布到的订阅位置;
+  pattern - 一个字符串类型的匹配模式. 不同协议mq的实现写法也不一样, 具体写法请参照消息队列的订阅方法.
 
-  ```data```string类型, 需要发布的消息;
+  data - 一个字符串类型的数据. 用于向指定pattern发送数据, 返回才意味着写入成功或写入失败.
 
-  ```lua
-  --- 代码示例
-  local ok = MQ:emit('/test/admin', '{"code":200}')
-  ```
+#### 4. mq:start()
 
-  此方法返回true表示发布成功, 但是不要过于依赖返回值. 因为MQ内置断线重连机制, 因为网络异常等原因可能会很久才会返回.
+  启动消息队列
 
-#### MQ:close()
+  此方法一般用cfadmin作为单独使用的mq消费者时使用, 在websocket内无需使用start方法.
 
-  此方法用来正确关闭MQ的发布与订阅.
+  start方法运行后, 将会进行消息队列循环模式.
 
-  如果使用者将MQ用在websocket, 需要关闭时应该在websocket的on_close方法关闭(推荐)
+#### 5. mq:close()
 
-  如果用在其它地方, 请仔细调试过后再试用. 作者不保证在websocket以外的地方能正常(正确)工作.
+  关闭消息队列
 
-  此方法没有返回值.
+  无论是仅作为发送还是仅作为订阅(或者两者), 在任何情况下使用完毕都需要调用此方法来释放资源.
 
+## 关于订阅后的回调返回值
+
+  消费者回调函数将在消息队列推送数据过来时被触发, msg的类型会根据具体协议不同会分为:
+
+  * id  -  用户id
+
+  * session - 连接
+
+  * parttern - 数据来源
+
+  * payload - 数据载荷
+
+  等信息, 这些信息一般仅用作做debug时使用. 如果用户有消息区分要求, 应该尽可能的判断数据载体(载荷)并自行区分消息.
+
+## 协议兼容性测试
+
+  mqtt -  在emqx 3.x上测试通过.
+
+  redis - 在redis 3.x以上版本测试通过.
+
+  stomp - 在rabbitmq 3.x上测试通过.
+
+  建议根据实际情况选择对应的协议与server端, 混合使用兼容协议会造成意想不到的问题.
 
 ## 最后
 
-  有小伙伴对websocket长连接有兴趣的可以下载cf发布在docker hub上的容器体验一下, 使用chrome的websocket客户端插件(smart websocket client)就可以对接查看效果.
+  * MQ主要是作为消费者与生产者来解决多个cf App之间无法进行数据通信的问题, 一般可以用在Websocket/MQ消费者节点.
 
-  MQ库是因为为对接第三方协议(gRPC等)平台而自己创建的一种消息通讯方式. 很多使用者因为自行定制化协议, 所以CF作者用MQ示例来作为一种最直观的对接方式.
+  * MQ的发布(emit)/订阅(on)是同步非阻塞的, 返回才意味着数据读写完毕. 异步的读写设计将会导致消息队列过多的消息积压.
+
+  * MQ没有为用户做断线重连、数据重发的操作, 用户应该从架构设计角度来解决这个问题(冗余、故障转移).
