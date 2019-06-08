@@ -20,6 +20,10 @@
 
   opt是一个table类型的参数, 接受如下传参:
 
+  * host - 字符串类型, 消息队列的域名或者IP地址.
+
+  * port - int类型, 消息队列监听的端口.
+
   * auth/db - 字符串类型, 仅在redis协议下用作登录认证(没有可以不填写).
 
   * username/password - 字符串类型, 仅在stomp/mqtt协议下用作登录认证(没有可以不填写).
