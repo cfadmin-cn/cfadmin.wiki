@@ -135,7 +135,6 @@ function websocket:on_open()
         self.count = self.count + 1
         self.ws:send(tostring(self.count))
     end)
-    self.mq:connect()
     self.mq:on('/chat', function(msg)
       if not msg then
         return
