@@ -28,9 +28,9 @@
 
   * username/password - 字符串类型, 仅在stomp/mqtt协议下用作登录认证(没有可以不填写).
 
-  * vhost - 仅在使用某些特定消息队列server的时候填写(例如:rabbit).
+  * vhost - 字符串类型, 仅在使用某些特定消息队列server的时候填写(例如:rabbit).
 
-  * keepalive - 仅在使用mqtt的时候用来出发客户端主动发出心跳包的时间.
+  * keepalive - int类型, 仅在使用mqtt的时候用来出发客户端主动发出心跳包的时间.
 
   初始化后不会立刻建立与server连接, 需要与```emit```与```on```一同使用的时候才会实时建立.
 
@@ -68,7 +68,7 @@
 
 ## 使用示例
 
-  将cf单独作为mq消费者的使用示例:
+  mq作为整个cf的独立消费者的使用示例:
 
 ```lua
 local MQ = require "MQ.stomp"
