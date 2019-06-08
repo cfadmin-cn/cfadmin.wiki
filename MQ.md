@@ -102,7 +102,7 @@ end)
 
 mq:start()
 ```
-  mq作为聊天服务器都订阅推送服务器都使用示例:
+  mq作为聊天服务器的订阅推送使用示例:
 
 ```lua
 local class = require "class"
