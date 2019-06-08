@@ -62,6 +62,110 @@
 
   无论是仅作为发送还是仅作为订阅(或者两者), 在任何情况下使用完毕都需要调用此方法来释放资源.
 
+## 使用示例
+
+  将cf单独作为mq消费者的使用示例:
+
+```lua
+local MQ = require "MQ.stomp"
+-- local MQ = require "MQ.redis"
+-- local MQ = require "MQ.mqtt"
+
+local cf = require "cf"
+require "utils"
+
+local mq = MQ:new {
+	-- host = 'localhost',
+	-- port = 61613,
+	-- port = 1883,
+	-- port = 6379,
+	-- vhost = '/exchange',
+	-- auth = "admin",
+	-- username = "guest",
+	-- password = "guest",
+}
+
+mq:on('/test', function (msg)
+	print("收到来自/test的消息.")
+	var_dump(msg)
+end)
+
+mq:on('/admin', function (msg)
+	print("收到来自/admin的消息.")
+	var_dump(msg)
+end)
+
+cf.at(0.1, function (args)
+	print(mq:emit('/test', '{"code":'..math.random(1, 100)..',"from":"/test"}'))
+	print(mq:emit('/admin', '{"code":'..math.random(1, 100)..',"from":"/admin"}'))
+end)
+
+mq:start()
+```
+  mq作为聊天服务器都订阅推送服务器都使用示例:
+
+```lua
+local class = require "class"
+local mq = require "MQ.redis"
+local cf = require "cf"
+local json = require "json"
+local websocket = class("websocket")
+
+function websocket:ctor(opt)
+    self.ws = opt.ws             -- websocket对象
+    self.send_masked = false     -- 掩码(默认为false, 不建议修改或者使用)
+    self.max_payload_len = 65535 -- 最大有效载荷长度(默认为65535, 不建议修改或者使用)
+    self.timeout = 15            -- 默认为一直等待, 非number类型会导致异常.
+    self.count = 0
+    self.mq = mq:new {
+      host = "localhost",
+      port = 6479,
+      -- auth = 'admin',
+      -- db = 0,
+    }
+end
+
+function websocket:on_open()
+    print('on_open')
+    self.timer = cf.at(0.01, function ( ... ) -- 定时器
+        self.count = self.count + 1
+        self.ws:send(tostring(self.count))
+    end)
+    self.mq:connect()
+    self.mq:on('/chat', function(msg)
+      if not msg then
+        return
+      end
+      self.ws:send(msg.payload)
+    end)
+end
+
+function websocket:on_message(data, typ)
+    print('on_message', self.ws, data)
+    self.ws:send('welcome')
+    -- self.ws:close(data)
+end
+
+function websocket:on_error(error)
+    print('on_error', self.ws, error)
+end
+
+function websocket:on_close(data)
+    print('on_close', self.ws, data)
+    if self.timer then -- 清理定时器
+      print("清理定时器")
+      self.timer:stop()
+      self.timer = nil
+    end
+    if self.mq then
+      self.mq:close()
+    end
+end
+
+return websocket
+
+```
+
 ## 关于订阅后的回调返回值
 
   消费者回调函数将在消息队列推送数据过来时被触发, msg的类型会根据具体协议不同会分为:
