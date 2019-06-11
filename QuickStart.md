@@ -16,7 +16,7 @@
 		return '{"code":200}'
 	end)
 
-	app:listen(nil, 8080)
+	app:listen("0.0.0.0", 8080)
 	app:run()
   ```
 
@@ -58,35 +58,37 @@
 	local r1 = class("r1")
 
 	function r1:ctor(content)
-    
+
 	end
 
 	function r1:get()
     	return 'this request build-in '..self.__name
 	end
 	return r1
-
+  ```
+  ```lua
   --- r2.lua
 	local class = require "class"
 
 	local r2 = class("r2")
 
 	function r2:ctor(content)
-    
+
 	end
 
 	function r2:get()
     	return 'this request build-in '..self.__name
 	end
 	return r2
-
+  ```
+  ```lua
   --- r3.lua
 	local class = require "class"
 
 	local r3 = class("r3")
 
 	function r3:ctor(content)
-    
+
 	end
 
 	function r3:get()
