@@ -1,61 +1,12 @@
-## http parser哪家强？
+## httpd库
 
----
-
-首先介绍下目前市面上比较知名的2种C实现的http parser :
-
-  1. h2o的picohttp;
-
-  2. nodejs实现http_parser;
-
-在cf框架未成形之初! 作者为了测试简单与方便, 自己用string库封装了基础的http server. 这可以在最初的提交代码找到.
-
-当开发进展到底层代码封装完毕后, 所以就想到去[开发者交友网站](https://github.com)进行咨询了解.
-
-目前需求为对线性字符串匹配与header头部start与end poosition定位, 然后创建指定大小table组装http content.
-
-然后针对性的进行数据解析, 判断方法类型、打上数据类型标签, 最后返回给使用者.
-
-在明确上述需求后, 经过一些简单调研与测试便选择了h2o的http parser实现.
-
-
-## 为什么选择pico?
-
----
-
-原因:
-
-  1. pico的头文件与实现代码就2个文件, 使用也非常方便, 编译完成后就可以开始使用.
-
-  2. 实现简单并且通俗易懂, 非常容易上手;
-
-  3. pico性能确实高;
-
-当初简单对pico与http_parser进行过对比, 在不开启sse4的情况下至少快2倍左右。有兴趣可以自行测试.
-
-pico的代码我放在luaclib内, 封装后使用makefile编译lua可用动态库. 默认没开启sse4, 为了照顾一些同学机器不支持sse4指令集的情况, 省却了改makefile的麻烦 :)
-
-
-## 中间件设计
-
----
-
-众所周知, 中间件设计的目的是为了授权验证、请求准入等需求设计而来的. 在大多数http server框架中都会增加类似设计.
-
-cf为此分离除了before函数专门用来处理httpd service使用, 避免冗余无用的参数验证等代码与业务逻辑耦合在一起.
-
-同时, 提供了http库来体现before回调函数应该如何工作. 在使用者熟练之后可以使用cf很轻松的写出高性能api service.
-
+  httpd库是基于HTTP 1.1协议实现而来, 内置了高性能的http协议解析器与urldecode解析库.
 
 ## httpd 使用
 
----
+#### require("httpd")
 
-  下面着重为大家介绍httpd的使用与相关函数原型, 有能力的同学也可以直接阅读源码进行学习:
-
-#### local httpd = require "httpd"
-
-  使用之前先导入httpd库
+  使用之前需要先导入httpd库, `local httpd = require "httpd"`
 
 #### httpd:new()
 
@@ -65,7 +16,7 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 
 #### httpd:timeout(number)
 
-  timeout方法设置每个http请求的connection最大保持时间, 默认为15秒;
+  设置每个连接到最大空闲(idle)连接等待时间, 超过这个数值httpd将主动断开连接. (默认值为:30秒)
 
   此方法返回值为nil;
 
@@ -77,19 +28,19 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 
 #### httpd:max_path_size(number)
 
-  max_path_size方法设置最大path路径长度, 超过number大小的path都会被禁止; 默认长度为1024;
+  设置Path的最大长度, 超过这个值httpd将会返回414. (默认值为: 1024)
 
   此方法返回值为nil;
 
 #### httpd:max_body_size(number)
 
-  max_body_size方法设置最大body长度, 超过number大小的body都会被禁止; 默认长度为1024 * 1024;
+  设置Body的最大长度, 超过这个值将会返回413. (默认为 1024 * 1024)
 
   此方法返回值为nil;
 
 #### httpd:max_header_size(number)
 
-  max_header_size方法设置最大body长度, 超过number大小的header都会被禁止; 默认长度为65535;
+  设置headers最大长度, 超过这个值httpd将会返回431. (默认值为: 65535)
 
   此方法返回值为nil;
 
@@ -107,11 +58,9 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 
 #### httpd:before(function)
 
-  before方法设置每个请求在被业务函数处理之前, 优先被function处理.
+  before方法决定API与USE路由回调在触发之前的行为, 默认情况下允许所有路由通过.
 
-  此方法需要配合http库进行使用, http可以为此设计了专门的API来语义化中间件设计. 提升代码可读性.
-
-  这个方法一般可用于设计业务中间件、准入认证、行为收集等等; 具体使用方法参见main.lua示例.
+  before方法一般用来设置与修改用户验证路由行为(例如头部验证), 这提供了开发者基于before函数设计中间件的机会.
 
   ```lua
 	local http = require "httpd.http"
@@ -177,35 +126,33 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 
   第三个参数为一组路由处理函数或处理类数组; 类型为: {route = '/login', class = class};
 
-  注意: 此方法主要为批量注册api类型或use类型路由对象准备, 不可同时注册不同类型路由, 不可同时注册websocket路由;
-
-  为了模块化view类型路由与api类型路由(区分admin/api类型), 提供方便项目管理与使用, 减少潜在口头的约定;
+  注意: 此方法仅支持批量注册API与USE路由, 不可同时注册不同类型路由;
 
   此方法返回值为nil
 
 #### httpd:static(folder, ttl)
 
-  此方法开启静态文件查找. (行为类似Nginx: 无法找到用户路由则寻找静态文件)
+  folder定义了静态文件路由的查找根目录, ttl为静态文件是否有缓存周期.
 
-  foldel为一个文件夹名称的字符串, ttl为静态文件超时时间(可选).
+  ttl默认为nil(永不缓存), ttl大于0的时候浏览器再次访问相同的资源时会优先从本地读取.
 
-  默认情况下未开启;
+  默认情况下未开启static路由;
 
 #### httpd:listen(ip, port, backlog)
 
-  listen方法用于告诉httpd对象监听指定端口; 第一个参数ip暂未被httpd使用, 默认监听所有网卡的ip地址与port端口号;
+  listen方法用于告诉httpd对象监听指定端口.
 
-  设置backlog(0.3版本)支持, 合理的设置能减少连接被重置的情况(默认值为128).
+  第一个参数ip暂未被httpd使用(但是必须设置), 默认监听所有网卡的'0.0.0.0'地址与指定的端口号;
 
-  此方法需要在run方法之前被调用.
+  backlog为用户最大连接等待队列, 合理的设置能减少连接被重置的情况(默认值为128).
 
-  此方法返回值为nil
+  此方法需要在run方法之前被调用, 且此方法返回值为nil.
 
-#### httpd:run(ip, port)
+#### httpd:run()
 
-  run方法用于开始监听模式.
+  在httpd库所有参数与路由设置完毕之后, 调用run方法开启监听模式.
 
-  注意: run方法被调用后, 写在run方法之后的代码将直到程序结束后都可能(maybe)不会被执行.
+  run方法被调用后, 写在run方法之后的代码直到程序结束后可能(maybe)不会被执行.
 
   此方法返回值为nil
 
@@ -230,11 +177,15 @@ cf为此分离除了before函数专门用来处理httpd service使用, 避免冗
 
 ## httpd 日志格式:
 
-  ```log
-  [年/月/日 时:分:秒] - [ip] - [x-real-ip] - [path] - [method] - [http code] - [request handle timeline]
-  ```
+  日志格式为: ```[年/月/日 时:分:秒] - [ip] - [x-real-ip] - [path] - [method] - [http code] - [request handle timeline]```
 
-## httpd request的 content 内容
+## httpd中间件设计
+
+  中间件是设计模式上的概念, 中间件在本质上定义了软件(框架)层与业务层之间的一系列行为(Access、 Logging等等)
+
+  `httpd:before`就是`httpd`库为了处理中间件设计模式需要而诞生的方法, 使用者有需要根据实际情况来决定是否使用此方法.
+
+## httpd 的content
 
   args : 支持标准get或者post的参数, 对a[1]=1&a[2]=2将会不会解析为数组类型; 支持multipart-form传参;
 
