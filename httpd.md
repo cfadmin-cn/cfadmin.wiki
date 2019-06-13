@@ -187,15 +187,20 @@
 
 ## httpd 的content
 
-  args : 支持标准get或者post的参数, 对a[1]=1&a[2]=2将会不会解析为数组类型; 支持multipart-form传参;
+  每个http请求都会在调用`before`与用户注册的路由时为其传入一个content, 这个Content是客户端请求的所有参数.
 
-  body : body支持三中类型, multipart-form file/post json/post xml/;
+  args : 支持标准get或者post的参数, 对a[1]=1&a[2]=2将会不会解析为数组类型; 支持`multipart/form-data`的参数传递方式;
 
-  header: 原始header数组, 不会进行header解析;
+  header: 原始header key-value表, 框架层不会进行header进行内容解析. (一般情况下没这个必要);
 
-  file : 进行multipart-form上传一个或多个文件时, 才会有这个属性;
+  body : 目前body支持这些类型: `multipart/form-data`、`application/x-www-form-urlencoded`、`application/json`、`application/xml`;
+
+  json/xml: 在body为json类型的时候, content的json属性为true; 在body为xml类型的时候, content的xml属性为true.
+
+  file : 当客户端使用`multipart/form-data`传递数据时将会有这个属性; 这个属性是数组类型;
 
   cf会将后两种数据交换格式根据post content-type类型在content内注入类型标识; 如:
+
   ```lua
   app:use('/admin', function(content)
     if conten.json then
