@@ -13,19 +13,15 @@
 
 ## 介绍:
 
-  * cf全称为: CoreFramework, 是一个基于libev的Lua网络开发框架. (以下简称cf)
+  cf全称为: CoreFramework. 一个基于Reactor事件驱动与协程的lua高性能网络框架, 目前主要面向HTTP Application开发.
 
-  * cf使用lua脚本语言进行服务端业务逻辑开发, 在其内部实现了多种网络协议与第三方库用来帮助使用者进行项目原型的快速开发.
+  cf内部主要实现了包括HTTP与HTTP Over Websoket协议的Server, 利用轻量级协程可以很轻松保持成千上万的长连接.
 
-  * cf在底层网络、定时器封装自C语言编写的Libev网络库, 极大程度减少C语言使用者的重复学习成本.
+  cf内置了丰富的开发库与常见的第三方协议, 目前在快速开发业务原型上有不可比拟的优势.
 
-  * cf的httpd内嵌websocket支持, 方便使用者在复用端口的同时也可以享受长连接编写的乐趣.
-
-  * cf的C代码与lua封装的框架内部实现源码仅几千行，同时在源码包含了一系列中文注释方便大家阅读与code review.
+  cf的C代码与lua封装的框架内部实现源码仅几千行，同时在源码包含了一系列中文注释方便大家阅读与code review.
 
 ## 优点:
-
-  * 基于libev的高性能事件循环结合lua语言的开发效率, 极大程度的减少开发者的开发时间与学习成本;
 
   * cf实现了高性内的异步协程、定时器等库, 简化异步代码编写难度;
 
@@ -64,7 +60,7 @@
 
   cf目前支持多种多样的使用场景:
 
-  *  基于容器技术的微服务场景(swarm/kubernetes); —— 推荐
+  *  基于容器技术的微服务场景(Swarm/Kubernetes); —— 推荐
 
   *  游戏服务器的前端代理层; 	 —— 推荐
 
@@ -76,11 +72,10 @@
 
   *  其它...
 
-  你不仅可以在短时间内(time < 0.1s)就能启动一个制作好的[docker镜像](https://github.com/CandyMi/core_framework/wiki/Docker), 也可以在集群内部轻易地扩展多个部署副本.
-
-  如果你的内存与CPU资源都非常紧张! 那么不妨考虑在不影响业务的情况下使用cf进行开发, 也许它可以有效帮助你减少一些成本。
-
+  你不仅可以在短时间内(time < 0.1s)就能启动一个制作好的[docker镜像](https://github.com/CandyMi/core_framework/wiki/Docker), 也可以在集群内部轻易地扩展多个部署副本. 如果你的内存与CPU资源都非常紧张! 那么不妨考虑在不影响业务的情况下使用cf进行开发, 也许它可以有效帮助你减少一些成本。
 
 ## 最后:
 
-  如果你尝试使用它或正在使用它, 可以联系作者加入[Users](https://github.com/CandyMi/core_framework/wiki/Users).
+  如果你尝试使用它或正在使用它, 所有遇到的问题都可以在[这里](https://github.com/CandyMi/core_framework/issue)寻求帮助.
+
+  如果您想让其它人知道您在使用cf, 可以联系作者加入[Users](https://github.com/CandyMi/core_framework/wiki/Users).
