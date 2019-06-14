@@ -2,6 +2,10 @@
 
   Cache库是cf封装自Redis 2.0协议实现的客户端连接库, 提供Redis断线重连、命令重试、连接池等特性.
 
+## API介绍
+
+  在使用下面的API之前, 请先确保已经导入库: `local Cache = require "Cache"`.
+
 #### Cache:new(opt)
 
   opts表的参数决定如何连接到MySQL, 表属性如下:

@@ -2,6 +2,10 @@
 
   DB库是cf框架封装自MySQL 4.0协议实现的客户端连接库, 提供MySQL断线重连、SQL重试、连接池等特性.
 
+## API介绍
+
+  在使用下面的API之前, 请先确保已经导入库: `local DB = require "DB"`.
+
 #### DB:new(opt)
 
   opt参数是一个lua table. 请根据实际情况传入如下字段:
