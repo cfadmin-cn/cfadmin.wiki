@@ -1,28 +1,22 @@
 ## DB库
 
-  DB库仅是mysql client库的一个lua实现封装, 在初始化后即可在任何地方引用.
-
-  DB库内部封装了一个简单的连接池, 方便大家在使用的时候无需手动管理MySQL session生命周期.
-
-  DB库有自动的断线、超时重连机制, 但这仅限于底层网络出现抖动时保证session重连(超过连接次数将会抛出异常).
-
----
+  DB库是cf框架封装自MySQL 4.0协议实现的客户端连接库, 提供MySQL断线重连、SQL重试、连接池等特性.
 
 #### DB:new(opt)
 
   opt参数是一个lua table. 请根据实际情况传入如下字段:
 
-  	1. host = '你的mysql主机名或ip地址'
+  * host - '你的mysql主机名或ip地址'
 
-  	2. port = 3306, mysql主机端口
+  * port - 3306, mysql主机端口
 
-  	3. user = '用于连接mysql的用户'
+  * user - '用于连接mysql的用户'
 
-  	4. password = '用于连接mysql的密码'
+  * password - '用于连接mysql的密码'
 
-  	5. database = 'use db', 可选(optional)
+  * database - 'use db', 可选(optional)
 
-    6. charset = 'utf8', 可选(optional)
+  * charset - 'utf8', 可选(optional)
 
   ```lua
   local DB = require "DB"
@@ -41,17 +35,9 @@
 
 #### db:connect()
 
-  在使用DB的new方法创建对象后使用db:connect() 进行连接. 连接成功后初始化完成.
+  开始连接MySQL. 连接成功返回True, 否则将会持续进行连接并且输出连接失败原因的日志.
 
   ```lua
-  local DB = require "DB"
-  local db = DB:new({
-    host = 'localhost',
-    port = 3306;
-    username = 'root',
-    username = 'password',
-    database = 'mysql'
-  })
   local ok = db:connect()
   if not ok then
     return print("DB连接失败")
@@ -59,127 +45,11 @@
   print("DB连接成功")
   ```
 
-  此方法在连接成功后返回true.
-
-#### db:select(fields)
-
-  DB初始化完成后即可使用, 否则会提示使用者先初始化.
-
-  db:select方法返回一个SQL查询对象, 内置了一些SQL Select语句所需方法; 方便使用者使用面相对象的语法写出漂亮的SQL语句;
-
-  使用示例:
-  ```lua
-  local ret, err = db:select({"id", "name", "user", "passwd"})
-  	:from({"user"})
-  	:where({
-  		{"id", "!=", "0"},
-  		"AND",
-  		{"id", ">=", "1"},
-  		"OR",
-  		{"user", "!=", "admin"},
-  		"AND",
-  		{"user", "=", "admin"},
-  		"OR",
-  		{"user", "IS", "NOT", "NULL"},
-  		"AND",
-  		{"user", "IS", "NULL"},
-  		"AND",
-  		{"user", "IN", {1, 2, 3, 4, 5}},
-  		"AND",
-  		{"user", "NOT", "IN", {1, 2, 3, 4, 5}},
-  		"AND",
-  		{"user", "BETWEEN", {1, 100}},
-  		"AND",
-  		{"user", "NOT", "BETWEEN", {1, 100}},
-  	})
-  	:groupby('id')      -- (optional) groupby({"name", "user"})
-  	:orderby("id")      -- (optional) orderby({"name", "user"})
-  	:asc()              -- (optional) or desc()
-  	:limit(1)           -- (optional) limit("1") limit(1, 100)
-  	:execute()          -- (must have) 最后加上这个方法才会真正执行
-  ```
-
-	此方法有2个返回值:
-
-    1. ret, ret为结果集(list)或者nil;
-
-    2. err, ret为nil时err错误信息(string), 否则err为select附带信息;
-
-#### db:update(db_name)
-
-  DB初始化完成后即可使用, 否则会提示使用者先初始化.
-
-  db:update方法返回一个SQL更新对象, 内置了一些SQL Update语句所需方法; 方便使用者使用面相对象的语法写出漂亮的SQL语句;
-
-  ```lua
-  	local ret, err = db:update("user")
-  		:set({
-  			{"name", "=", "管理员"},
-  			{"user", "=", "Administrator"},
-  			{"passwd", "=", "Administrator"},
-  		})
-  		:where({
-  			{"id", "<=", 1},
-  		})
-  		:limit(1)
-  		:execute()
-  ```
-
-  此方法有2个返回值:
-
-    1. ret, ret为结果集(list)或者nil;
-
-    2. err, ret为nil时err错误信息(string), 否则err为update附带信息;
-
-#### db:insert(db_name)
-
-  DB初始化完成后即可使用, 否则会提示使用者先初始化.
-
-  db:insert方法返回一个SQL更新对象, 内置了一些SQL Insert语句所需方法; 方便使用者使用面相对象的语法写出漂亮的SQL语句;
-
-  ```lua
-  	local ret, err = db:insert("user")
-  		:fields({"name", "user", "passwd"})
-  		:values({
-  			{"candy", "root", "123456789"},
-  			{"水果糖", "admin", "123456789"},
-  		})
-  		:execute()
-  ```
-
-  此方法有2个返回值:
-
-    1. ret, ret为结果集(list)或者nil;
-
-    2. err, ret为nil时err错误信息(string), 否则err为insert附带信息;
-
-#### db:delete(db_name)
-
-  DB初始化完成后即可使用, 否则会提示使用者先初始化.
-
-  db:delete方法返回一个SQL更新对象, 内置了一些SQL Delete语句所需方法; 方便使用者使用面相对象的语法写出漂亮的SQL语句;
-
-  ```lua
-  	local ret, err = db:delete("user")
-  		:where({
-  			{"id", ">", 1},
-  		})
-  		:orderby("id")
-  		:limit(1)
-  		:execute()
-  ```
-
-  此方法有2个返回值:
-
-    1. ret, ret为结果集(list)或者nil;
-
-    2. err, ret为nil时err错误信息(string), 否则err为delete附带信息;
-
 #### db:query(SQL)
 
   DB初始化完成后即可使用, 否则会提示使用者先初始化.
 
-  db:query方法为了在上述四大标准查询语句无法满足需求时使用.
+  MySQL查询语句调用方法, SQL为string类型的的一个标准SQL语句.
 
   db:query的参数SQL是一个字符串类型, 内部为原始SQL语句字符串且支持多行表示法, 如:
 
@@ -200,10 +70,10 @@
   使用示例:
 
   ```lua
-  db:query("show variables like 'wait_timeout'")
+  local ret, err = db:query("show variables like 'wait_timeout'")
   ```
 
-  db:query方法与mysql库原始的query方法不同之处在于db:query支持连接池、断线重连、自动生命周期管理.
+  返回值为ret与err. 查询成功ret为一个结果集数组, 在发生错误时未nil, err为错误信息.
 
 ## 其它
 
@@ -264,10 +134,4 @@
 
 ## 注意
 
-  1. DB封装到四大标准语句方法不可改变顺序, 否则将会抛出异常.
-
-  2. 非query方法最后必须加上excute为最终执行语句, 否则sql将不会被最终执行.
-
-  3. 在能力许可的情况下, 作者建议使用query方法编写原始SQL语句进行CURD操作(性能也会更好);
-
-  4. MySQL8.0以上版本使用新版加密方式导致连接失败, 请手动更改为:```mysql_native_password```.
+  * MySQL8.0以上版本使用新版加密方式导致连接失败, 请手动更改为:```mysql_native_password```.

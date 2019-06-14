@@ -1,37 +1,37 @@
 ## Cache库
 
-  Cache库仅是redis client库的一个lua实现封装, 在初始化后即可在任何地方引用.
-
-  Cache库内部封装了一个简单的连接池, 方便大家在使用的时候无需手动管理redis session生命周期.
-
-  Cache库有自动的断线、超时重连机制, 但这仅限于底层网络出现抖动时保证session重连.
-
----
+  Cache库是cf封装自Redis 2.0协议实现的客户端连接库, 提供Redis断线重连、命令重试、连接池等特性.
 
 #### Cache:new(opt)
 
-  使用new方法进行初始化, opt参数是一个lua table. 请根据实际情况传入如下字段:
+  opts表的参数决定如何连接到MySQL, 表属性如下:
 
-  	1. host = 'redis server主机名或者ip地址'
+  * host - Redis主机名或IP地址(string类型).
 
-  	2. port = 6379, redis server端口号
+  * port - Redis主机端口号(int类型).
 
-  	3. auth = '对应redis的auth' 可选(optional)
+  * auth - Redis主机设置的密码, 默认为:nil.
 
-  	4. db = nil or 指定db(0), 可选(optional)
+  * db - Redis的数据库设置.
 
-    5. max = 100 指定最大redis session连接数
+  * max = 最大连接池大小(int类型).
 
   ```lua
   local Cache = require "Cache"
   local cache = Cache:new({
     host = 'localhost',
     port = 6379,
-    auth = nil or 'your auth',
+    auth = nil , -- or 'your auth'
     db = nil or 0,
-    max = 100, -- 不建议超过这个数
+    max = 100, -- 最大连接池
   })
   ```
+
+  此方法返回一个新创建的Cache对象.
+
+#### Cache:connect()
+
+  开始连接Redis. 连接成功返回True, 否则将会持续进行连接并且输出连接失败原因的日志.
 
 #### 支持大部分的redis API
 
