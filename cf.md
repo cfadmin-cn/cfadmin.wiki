@@ -37,7 +37,6 @@
   使用示例:
 
   ```lua
-  -- main.lua
   local a = 1
   local b = 2
   local co = cf.self()
@@ -57,7 +56,6 @@
   使用示例:
 
   ```lua
-  -- main.lua
   local co = cf.self()
   cf.fork(function ()
     return cf.wakeup(co, 1, 2, 3)
@@ -79,7 +77,6 @@
   使用示例:
 
   ```lua
-  -- main.lua
   cf.fork(function ()
     print("休眠期间我执行了1次")
   end)
@@ -103,7 +100,6 @@
   使用示例:
 
   ```lua
-  -- main.lua
   local timer
   timer = cf.at(1, function ()
     print("定时器正在运行")
@@ -124,7 +120,6 @@
   使用示例:
 
   ```lua
-  -- main.lua
   local timer
   timer = cf.timeout(1, function ()
     print("定时器正在运行")
@@ -136,7 +131,7 @@
 
 ## 关于cf封装的使用注意事项
 
-  cf是基于一些列内置的底层API封装完成的异步库, 在对底层实现不够了解到情况下务必不要随便跨层级调用底层API.
+  cf是基于一些列内置的底层API封装完成的异步库, 在对底层实现不够了解的情况下务必不要随便跨层级调用底层API.
 
   cf底层定时器是基于最小堆(最小四叉堆)实现的, 在不使用**海量**的**高精度**定时器的场景下不会有性能问题.
 
