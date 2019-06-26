@@ -76,6 +76,6 @@
 
 ## 最后:
 
-  如果你尝试使用它或正在使用它, 所有遇到的问题都可以在[这里](https://github.com/CandyMi/core_framework/issue)寻求帮助.
+  如果你尝试使用它或正在使用它, 所有遇到的问题都可以在[这里](https://github.com/CandyMi/core_framework/issues)寻求帮助.
 
   如果您想让其它人知道您在使用cf, 可以联系作者加入[Users](https://github.com/CandyMi/core_framework/wiki/Users).
