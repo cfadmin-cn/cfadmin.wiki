@@ -40,37 +40,39 @@
 
   dhsecret参数: `text1`, `text2`
 
-  作用: 全名DH密钥协商(Diffie–Hellman key exchange)算法, 通常用于在客户端与服务器之间进行协商密匙交换.
+  介绍: DH密钥协商(`Diffie–Hellman key exchange`)算法, 通常用于在客户端与服务器之间进行协商密匙交换.
+
+  通常用于将
 
 #### xor_str
 
   参数: `text1`, `text2`, `hex`
 
-  作用: 将`text1`与`text1`进行基于字符串的`xor`运算进行编码, hex参数决定是否将结果进行16进制格式化.
+  作用: 将`text1`与`text2`进行基于字符串的`xor`运算进行编码, `hex`参数决定是否将结果进行16进制格式化.
 
 #### randomkey
 
   参数: `hex`
 
-  作用: 随机生成长度为8字节的字符串, hex参数决定是否将结果进行16进制格式化.
+  作用: 随机生成长度为8字节的字符串, `hex`参数决定是否将结果进行16进制格式化.
 
 #### hashkey
 
   参数: `text`, `hex`
 
-  作用: 将`text`字符串经过`hash`运算后生成固定长度为8位的字符串, hex参数决定是否将结果进行16进制格式化.
+  作用: 将`text`字符串经过`hash`运算后生成固定长度为8位的字符串, `hex`参数决定是否将结果进行16进制格式化.
 
 #### md5、sha1、sha256、sha512
 
   参数: `text`, `hex`
 
-  作用: 将text利用`md5/sha`算法进行编码, hex参数决定是否将结果进行16进制格式化.
+  作用: 将text利用`md5/sha`算法进行编码, `hex`参数决定是否将结果进行16进制格式化.
 
 #### hmac64、hmac_md5、hmac64_md5、hmac_hash、hmac_sha1、hmac_sha256、hmac_sha512;
 
   参数: `key`, `text`, `hex`
 
-  作用: 将`text`与`key`利用`hmac`+`md5/sha/hash`算法进行编码, hex参数决定是否将结果进行16进制格式化.
+  作用: 将`text`与`key`利用`hmac`+`md5/sha/hash`算法进行编码, `hex`参数决定是否将结果进行16进制格式化.
 
 ## 使用方法
 
