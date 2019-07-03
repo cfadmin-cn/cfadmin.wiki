@@ -16,25 +16,25 @@
 
   作用: 将文本内容在16进制字符与普通字符之间进行转换.
 
-#### desencode 、 desdecode;
+#### desencode 、 desdecode
 
   参数: `key`, `text`
 
   作用: 使用des算法进行编码与解码.
 
-#### base64encode 、 base64decode;
+#### base64encode 、 base64decode
 
   参数: `text`
 
   作用: 使用base64算法的编码与解码.
 
-#### crc32 、 crc64;
+#### crc32 、 crc64
 
   参数: `text`
 
   作用: 使用crc(32/64)算法的编码与解码.
 
-#### dhexchange 与 dhsecret;
+#### dhexchange 、 dhsecret
 
   dhexchange参数: `text`
 
