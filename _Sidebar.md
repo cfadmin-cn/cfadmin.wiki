@@ -76,6 +76,10 @@
 
 	* [cjson API](https://github.com/CandyMi/core_framework/wiki/cjson)
 
+	* [msgpack API](https://github.com/CandyMi/core_framework/wiki/msgpack)
+
+	* [protobuf API](https://github.com/CandyMi/core_framework/wiki/protobuf)
+
 * HTML Template
 
 	* [template API](https://github.com/CandyMi/core_framework/wiki/template)
