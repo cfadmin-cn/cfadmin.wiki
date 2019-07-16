@@ -42,8 +42,6 @@
 
   介绍: DH密钥协商(`Diffie–Hellman key exchange`)算法, 通常用于在客户端与服务器之间进行协商密匙交换.
 
-  通常用于将
-
 #### xor_str
 
   参数: `text1`, `text2`, `hex`
