@@ -2,56 +2,74 @@
 
 	1. 网络层
 
-	    1.1 TCP
+	* TCP
 
-	    1.2 UDP
+	* UDP
 
 	2. 协议
 
-	    2.1 DNS
+	* DNS
 
-	    2.2 Websocket(server)
+	* Websocket
 
-	    2.3 HTTP
+  * HTTP
 
-	    2.4 MQTT(client)
+	* MQTT
 
-	    2.5 MySQL
+	* MySQL
 
-	    2.6 Redis
+	* Redis
 
-			2.7 SMTP
+	* SMTP
+
+	* Stomp
 
 	3. 库
 
-		  3.1 cf (协程/定时器)
+	* cf (协程/定时器)
 
-			3.2 system
+	* system
 
-			3.3 Cache
+	* Cache
 
-			3.4 DB
+	* DB
 
-			3.5 MQ
+	* MQ
 
-			3.6 xml/json
+	* xml/json/protobuf/msgpack
 
-			3.7 template
+	* template
 
-			3.8 email
+	* email
+
+	* class
+
+	* crypt
+
+	* httpc/httpd
+
+	* logging
+
+	* csv
+
+	* lfs
 
 	4. 测试文件
 
-	    script文件夹内
+	* script文件夹中所有内非`main.lua`的所有文件
 
 ## cf项目结构介绍
 
-	1. luaclib (cf 第三方与内置c库目录)
+	* logs 日志文件夹
 
-	2. lualib  (cf 第三方与内置lua库的目录)
+	* 3rd  自定义第三方库目录
 
-	3. script  (代码文件夹, 必须包含script/main.lua文件为入口文件)
+	* luaclib 第三方库与内置c库目录
 
-	4. src 	   (包含所有cf的C源码核心文件)
+	* lualib  第三方库与内置lua库的目录
 
-	5. cfadmin cf框架启动文件, 编译完成后会自动在当前文件夹的根目录生成
+	* script  必须包含script/main.lua文件为入口文件的代码目录
+
+	* src 	  包含所有cf的C源码核心文件
+
+	* cfadmin cf框架启动文件, 编译完成后会自动在当前文件夹的根目录生成
