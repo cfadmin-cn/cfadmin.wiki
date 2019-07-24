@@ -54,6 +54,10 @@
 
 	* [system API](https://github.com/CandyMi/core_framework/wiki/System)
 
+* lfs API Reference
+
+	* [lfs API](https://github.com/CandyMi/core_framework/wiki/lfs)
+
 * PEG API Reference
 
 	* [lpeg API](https://github.com/CandyMi/core_framework/wiki/lpeg)
