@@ -86,3 +86,12 @@
 
   Log:DEBUG(pb.clear("Person"))
   ```
+
+  输出结果:
+  ```bash
+[candy@MacBookPro:~/core_framework] $ ./cfadmin
+[2019-07-17 11:34:30,549] [@script/main.lua:5] [DEBUG] : true, 240
+[2019-07-17 11:34:30,549] [@script/main.lua:19] [DEBUG] : 10 FF FF FF FF 0F 22 10 0A 06 E5 B7 A6 E8 84 9A 12 06 E5 8F B3 E8 84 9A 0A 07 43 61 6E 64 79 4D 69 1A 10 0A 06 E5 B7 A6 E6 89 8B 12 06 E5 8F B3 E6 89 8B
+[2019-07-17 11:34:30,549] [@script/main.lua:21] [DEBUG] : {["age"]=4294967295, ["foot"]={["left"]="左脚", ["right"]="右脚"}, ["name"]="CandyMi", ["hand"]={["left"]="左手", ["right"]="右手"}}
+[2019-07-17 11:34:30,549] [@script/main.lua:23] [DEBUG] : nil
+  ```

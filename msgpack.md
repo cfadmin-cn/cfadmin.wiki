@@ -31,6 +31,14 @@ Log:DEBUG("序列化完成:"..msg)
 Log:DEBUG(msgpack.decode(msg))
 ```
 
+  输出结果:
+
+```bash
+[candy@MacBookPro:~/Documents/core_framework] $ ./cfadmin
+[2019-07-17 11:36:19,911] [@script/main.lua:6] [DEBUG] : 序列化完成:��name�CandyMi
+[2019-07-17 11:36:19,911] [@script/main.lua:8] [DEBUG] : {[1]=1, [2]=2, [3]=3, [4]=4, ["name"]="CandyMi"}
+```
+
 ## 注意
 
   * `int64`大整数的精度损失.
