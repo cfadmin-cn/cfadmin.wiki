@@ -50,7 +50,7 @@
 
   此方法返回: `ok`, `err`; `ok`为`true`表示删除成功, 否则`err`为失败原因.
 
-#### lfs.link(old, new, [, mode])
+#### lfs.setmode(old, new, [, mode])
 
   作用: 设置文件模式(binary/text).
 
