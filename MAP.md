@@ -69,8 +69,8 @@
 
   * lualib  第三方库与内置lua库的目录
 
-  * script  必须包含script/main.lua文件为入口文件的代码目录
+  * script  必须包含script/main.lua文件的业务代码目录
 
-  * src     包含所有cf的C源码核心文件
+  * src     包含所有框架源码核心文件
 
   * cfadmin cf框架启动文件, 编译完成后会自动在当前文件夹的根目录生成
