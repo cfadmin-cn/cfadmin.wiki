@@ -79,6 +79,27 @@
 
   返回值为ret与err. 查询成功ret为一个结果集数组, 在发生错误时未nil, err为错误信息.
 
+#### db:prepare(SQL)
+
+  DB初始化完成后即可使用, 否则会提示使用者先初始化.
+
+  此方法遵循MySQL将语句进行预编译.
+
+  编译完成并且没有语法错误将会返回一个随机字符串用于标识唯一编译编码.
+
+#### db:execute(rkey, ...)
+
+  DB初始化完成后即可使用, 否则会提示使用者先初始化.
+
+  此方法将会运行rkey对应的预编译语句, rkey后面的参数为语句参数. 如果没有参数可以忽略.
+
+  ```
+  local rkey = db:prepare("SELECT VERSION() as Version")
+  local ret, err = db:execute(rkey, args1, args2, args3, ..., argsN)
+  ```
+
+  返回结果等同于`db:query(sql)`. 参数内包含特殊字符`'`将会被转义.
+
 ## 其它
 
   DB库由class库创建而来. DB库仅作为数据库操作语句;
@@ -139,3 +160,7 @@
 ## 注意
 
   * MySQL8.0以上版本使用新版加密方式导致连接失败, 请手动更改为:```mysql_native_password```.
+
+  * 预编译语句会掉参数会对特殊字符串转义.
+
+  * 断线重连会自动完成, 并且自动进行预编译.
