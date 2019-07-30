@@ -84,6 +84,10 @@
 
 	* [protobuf API](https://github.com/CandyMi/core_framework/wiki/protobuf)
 
+* FFI API Reference
+
+	* [FFI API](https://github.com/CandyMi/core_framework/wiki/ffi)
+
 * HTML Template
 
 	* [template API](https://github.com/CandyMi/core_framework/wiki/template)
