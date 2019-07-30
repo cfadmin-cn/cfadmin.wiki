@@ -4,7 +4,7 @@
 
   `FFI`库的实现最初来自`luajit`项目, 如需使用`FFI`库请参考`luajit`的`ffi.x`相关[文档](http://luajit.org/ext_ffi_api.html).
 
-  目前仅在`Linux`、`Mac OSX`平台测试通过, 如果您的平台不支持可以自行手动从`luaclib/makefile`文件中移除. 框架内部并未对其做任何基础依赖.
+  目前仅在`Linux`、`Mac OSX`平台测试通过. 如果您的平台不支持可以自行手动从`luaclib/makefile`文件中移除, 框架内部并未对其做任何基础依赖.
 
   此`FFI`版本为精简版本. 对于指针(数组)越界未做保护. 并且移除了`JIT`与依赖`JIT`的相关方法, 诸如: `ffi.C`、`ffi.load`、`ffi.cb`等等.
 
@@ -63,5 +63,3 @@ Log:DEBUG("3个长方体的高度分别为:", cuboid_array[0].h, cuboid_array[1]
   * 内存稀缺的硬件与平台.
 
   * 需要精巧的数据结构.
-
-  *
