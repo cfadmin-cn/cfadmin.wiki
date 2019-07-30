@@ -12,7 +12,7 @@
 
   FFI库最初来自`luajit`项目, cf框架由于基于lua5.3所以内部无任何依赖.
 
-  如需适用`FFI`库请参考`luajit`的`ffi.x`相关[文档](http://luajit.org/ext_ffi_api.html).
+  如需使用`FFI`库请参考`luajit`的`ffi.x`相关[文档](http://luajit.org/ext_ffi_api.html).
 
 ## 测试
 
