@@ -1,18 +1,18 @@
 ## FFI
 
-   此为Lua 5.3适用的`FFI`库, 原地址在[这里](https://github.com/chexiongsheng/build_xlua_with_libs/tree/master/build/ffi).
+  此为Lua 5.3适用的`FFI`库, 原地址在[这里](https://github.com/chexiongsheng/build_xlua_with_libs/tree/master/build/ffi).
 
-   目前仅在windos/Linux/OSX平台测试通过, 如果您的平台不支持可以自行手动从`luaclib/makefile`文件中移除.
+  `FFI`库的实现最初来自`luajit`项目, 如需使用`FFI`库请参考`luajit`的`ffi.x`相关[文档](http://luajit.org/ext_ffi_api.html).
 
-## API
+  目前仅在`Linux`、`Mac OSX`平台测试通过, 如果您的平台不支持可以自行手动从`luaclib/makefile`文件中移除. 框架内部并未对其做任何基础依赖.
+
+  此`FFI`版本为精简版本. 对于指针(数组)越界未做保护. 并且移除了`JIT`与依赖`JIT`的相关方法, 诸如: `ffi.C`、`ffi.load`、`ffi.cb`等等.
+
+  如因开发者使用不当引发的段错误需要使用者自行解决. 开发者需要视情况而定是否使用, 适用前也需要进行大量跨平台测试.
+
+## API导入
 
   导入方法`local ffi = require "lffi"`
-
-#### API介绍
-
-  FFI库最初来自`luajit`项目, cf框架由于基于lua5.3所以内部无任何依赖.
-
-  如需使用`FFI`库请参考`luajit`的`ffi.x`相关[文档](http://luajit.org/ext_ffi_api.html).
 
 ## 测试
 
@@ -42,7 +42,7 @@ local array = ffi.new("int[?]", 3, 1, 2, 3) -- 初始化方法 1
 local array = ffi.new("int[3]", 1, 2, 3) -- 初始化方法 2
 Log:DEBUG(array[0], array[1], array[2])
 
-结构体创建测试
+-- 结构体创建测试
 ffi.cdef [[
   typedef struct cuboid { uint8_t h, w, l; } cuboid_t;
 ]]
@@ -58,8 +58,10 @@ Log:DEBUG("3个长方体的宽度分别为:", cuboid_array[0].w, cuboid_array[1]
 Log:DEBUG("3个长方体的高度分别为:", cuboid_array[0].h, cuboid_array[1].h, cuboid_array[2].h)
 ```
 
-#### 注意
+#### 适用场景
 
-  * 此版本为精简版本. 对于指针(数组)越界未做保护. 以此引发的段错误需要使用者自行维护.
+  * 内存稀缺的硬件与平台.
 
-  * 此版本移除了`JIT`与依赖`JIT`的相关方法, 诸如: `ffi.C`、`ffi.load`、`ffi.cb`等等.
+  * 需要精巧的数据结构.
+
+  *
