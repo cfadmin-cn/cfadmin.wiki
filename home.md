@@ -1,14 +1,11 @@
-<p>
-  <a href="https://github.com/CandyMi/core_framework/blob/master/LICENSE">
-  <img src="https://img.shields.io/badge/license-BSD-brightgreen.svg"></a>
-  <a href="https://www.lua.org/">
-  <img src="https://img.shields.io/badge/Language-Lua-blue.svg"></a>
-  <a href="https://github.com/CandyMi">
-  <img src="https://img.shields.io/badge/Author-CandyMi-red.svg"></a>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/CandyMi/core_framework/images/cfadmin.png" height="30%" width="30%"/ >
 </p>
-
-<p>
-  <img src="https://raw.githubusercontent.com/wiki/CandyMi/core_framework/images/cfadmin.png" height="20%" width="20%"/ >
+<p align="center">
+  <a><img src="https://img.shields.io/badge/Author-CandyMi-red.svg"/></a>
+  <a><img src="https://img.shields.io/static/v1?label=Language&message=Lua&color=blue"/></a>
+  <a><img src="https://img.shields.io/static/v1?label=License&message=BSD&color=green"/></a>
+  <a><img src="https://img.shields.io/static/v1?label=Support%20Platform&message=Linux/MacOSX/BSD/Windows&color=9cf"/></a>
 </p>
 
 ## 介绍:
