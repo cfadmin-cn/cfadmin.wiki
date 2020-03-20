@@ -4,7 +4,7 @@
 
 ## 命令与参数
 
-  目前master分支已经支持Usage查看, 输入命令`./cfadmin -h`即可
+  目前最新的`master`分支已经支持Usage, 输入`./cfadmin -h`即可查看命令行启动参数:
 
 ```bash
 cfadmin System  : Apple(4.2.1 Compatible Apple LLVM 11.0.0 (clang-1100.0.33.8))
@@ -24,15 +24,15 @@ cfadmin Usage: ./cfadmin [options]
 
   * `-h`参数表示查看Usage.
 
-  * `-d`参数表示将`cfadmin`后台执行, 不加此参数则表示前台运行.
+  * `-d`(可选)参数表示将`cfadmin`后台执行, 否则将会在前台运行.
 
   * `-e`(可选)指定入口文件, 如果不指定则默认为:`script/main.lua`.
 
   * `-p`(可选)指定进程pid写入文件, 如果不指定则默认为:`cfadmin.pid`.
 
-  大家可根据实际情况使用!
+  `cfadmin`的所有命令行参数都是可选的, 大家可根据实际情况使用!
 
-## 命令的选择
+## 命令与选择
 
   `cf`默认情况下会将日志输出在`stdout`. 在开发与测试期间通常会前台运行, 这样无论是打印日志还是定位问题都会变得较为简单.
 
