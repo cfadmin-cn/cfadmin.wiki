@@ -4,9 +4,33 @@
 
 ## 命令与参数
 
-  * `./cfadmin`, 前台执行; 使用`ctrl + z`、`ctrl + c`、`ctrl + \`等组合键就能让它停止执行.
+  目前master分支已经支持Usage查看, 输入命令`./cfadmin -h`即可
 
-  * `./cfadmin -d`, 后台执行; 通常你需要使用`killall cfadmin`与`kill -9 PID`这样的命令才能终止它.
+```bash
+cfadmin System  : Apple(4.2.1 Compatible Apple LLVM 11.0.0 (clang-1100.0.33.8))
+
+cfadmin Version : 1.0
+
+cfadmin Usage: ./cfadmin [options]
+
+      -h <None>         "Print cfadmin usage."
+
+      -d <None>         "Make cfadmin run in daemon mode."
+
+      -e <FILENAME>     "Specify lua entry file name."
+
+      -p <FILENAME>     "Specify the process Pid write file name."
+```
+
+  * `-h`参数表示查看Usage.
+
+  * `-d`参数表示将`cfadmin`后台执行, 不加此参数则表示前台运行.
+
+  * `-e`(可选)指定入口文件, 如果不指定则默认为:`script/main.lua`.
+
+  * `-p`(可选)指定进程pid写入文件, 如果不指定则默认为:`cfadmin.pid`.
+
+  大家可根据实际情况使用!
 
 ## 命令的选择
 
